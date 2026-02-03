@@ -1,0 +1,240 @@
+"""Main pipeline orchestrator for research paper discovery."""
+
+from typing import Any
+
+from .llm import (
+    QueryGenerator,
+    OllamaQueryGenerator,
+    OpenAIQueryGenerator,
+    DeepSeekQueryGenerator,
+)
+from .search import OpenAlexClient, GoogleScholarClient
+from .ranking import rank_results
+
+
+class ResearchPipeline:
+    """Orchestrates the research paper discovery pipeline."""
+
+    LLM_PROVIDERS = {
+        "ollama": OllamaQueryGenerator,
+        "openai": OpenAIQueryGenerator,
+        "deepseek": DeepSeekQueryGenerator,
+    }
+
+    def __init__(self):
+        """Initialize pipeline with search clients."""
+        self._openalex = None
+        self._google_scholar = None
+
+    @property
+    def openalex(self) -> OpenAlexClient:
+        """Lazy-load OpenAlex client."""
+        if self._openalex is None:
+            self._openalex = OpenAlexClient()
+        return self._openalex
+
+    @property
+    def google_scholar(self) -> GoogleScholarClient:
+        """Lazy-load Google Scholar client."""
+        if self._google_scholar is None:
+            self._google_scholar = GoogleScholarClient()
+        return self._google_scholar
+
+    def generate_queries(
+        self,
+        proposal: str,
+        llm_provider: str = "openai",
+        **llm_kwargs,
+    ) -> list[str]:
+        """Generate search queries from research proposal.
+
+        Args:
+            proposal: Research proposal text
+            llm_provider: LLM provider name ("ollama", "openai", "deepseek")
+            **llm_kwargs: Additional arguments for LLM constructor
+
+        Returns:
+            List of generated search queries
+
+        Raises:
+            ValueError: If unknown LLM provider
+        """
+        if llm_provider not in self.LLM_PROVIDERS:
+            raise ValueError(
+                f"Unknown LLM provider: {llm_provider}. "
+                f"Available: {list(self.LLM_PROVIDERS.keys())}"
+            )
+
+        generator = self.LLM_PROVIDERS[llm_provider](**llm_kwargs)
+        return generator.generate_queries(proposal)
+
+    def search_openalex(
+        self,
+        queries: list[str],
+        per_page: int = 25,
+        **kwargs,
+    ) -> list[dict[str, Any]]:
+        """Search OpenAlex for all queries.
+
+        Args:
+            queries: List of search queries
+            per_page: Results per query
+            **kwargs: Additional OpenAlex search parameters
+
+        Returns:
+            Combined list of results from all queries
+        """
+        all_results = []
+        seen_ids = set()
+
+        for query in queries:
+            try:
+                results = self.openalex.search_works(query, per_page=per_page, **kwargs)
+                for result in results:
+                    # Deduplicate by OpenAlex ID
+                    work_id = result.get("raw", {}).get("id")
+                    if work_id and work_id not in seen_ids:
+                        seen_ids.add(work_id)
+                        all_results.append(result)
+            except Exception as e:
+                print(f"Warning: OpenAlex search failed for query '{query}': {e}")
+
+        return all_results
+
+    def search_google_scholar(
+        self,
+        queries: list[str],
+        num: int = 10,
+        **kwargs,
+    ) -> list[dict[str, Any]]:
+        """Search Google Scholar for all queries.
+
+        Args:
+            queries: List of search queries
+            num: Results per query
+            **kwargs: Additional Google Scholar search parameters
+
+        Returns:
+            Combined list of results from all queries
+        """
+        all_results = []
+        seen_urls = set()
+
+        for query in queries:
+            try:
+                results = self.google_scholar.search(query, num=num, **kwargs)
+                for result in results:
+                    # Deduplicate by URL
+                    url = result.get("url")
+                    if url and url not in seen_urls:
+                        seen_urls.add(url)
+                        all_results.append(result)
+            except Exception as e:
+                print(f"Warning: Google Scholar search failed for query '{query}': {e}")
+
+        return all_results
+
+    def _deduplicate_results(
+        self,
+        results: list[dict[str, Any]],
+    ) -> list[dict[str, Any]]:
+        """Deduplicate results by DOI when available.
+
+        Args:
+            results: Combined results from multiple sources
+
+        Returns:
+            Deduplicated results, preferring OpenAlex entries
+        """
+        by_doi: dict[str, dict[str, Any]] = {}
+        no_doi: list[dict[str, Any]] = []
+
+        for result in results:
+            doi = result.get("doi")
+            if doi:
+                # Prefer OpenAlex results (usually more complete metadata)
+                if doi not in by_doi or result.get("source") == "openalex":
+                    by_doi[doi] = result
+            else:
+                no_doi.append(result)
+
+        return list(by_doi.values()) + no_doi
+
+    def run(
+        self,
+        proposal: str,
+        llm_provider: str = "openai",
+        top_k: int = 10,
+        openalex_per_page: int = 25,
+        scholar_num: int = 10,
+        search_openalex: bool = True,
+        search_scholar: bool = True,
+        **search_kwargs,
+    ) -> dict[str, Any]:
+        """Run the full research discovery pipeline.
+
+        Args:
+            proposal: Research proposal text (~200 words)
+            llm_provider: LLM provider for query generation
+            top_k: Number of top results to return
+            openalex_per_page: Results per query for OpenAlex
+            scholar_num: Results per query for Google Scholar
+            search_openalex: Whether to search OpenAlex
+            search_scholar: Whether to search Google Scholar
+            **search_kwargs: Additional search parameters
+
+        Returns:
+            Dictionary containing:
+            - queries: Generated search queries
+            - results: Top K ranked results
+            - openalex_count: Number of OpenAlex results
+            - scholar_count: Number of Google Scholar results
+        """
+        # Generate queries
+        print(f"Generating queries using {llm_provider}...")
+        queries = self.generate_queries(proposal, llm_provider)
+        print(f"Generated {len(queries)} queries")
+
+        all_results = []
+        openalex_count = 0
+        scholar_count = 0
+
+        # Search OpenAlex
+        if search_openalex:
+            print("Searching OpenAlex...")
+            openalex_results = self.search_openalex(
+                queries, per_page=openalex_per_page, **search_kwargs
+            )
+            openalex_count = len(openalex_results)
+            all_results.extend(openalex_results)
+            print(f"Found {openalex_count} results from OpenAlex")
+
+        # Search Google Scholar
+        if search_scholar:
+            print("Searching Google Scholar...")
+            try:
+                scholar_results = self.search_google_scholar(
+                    queries, num=scholar_num, **search_kwargs
+                )
+                scholar_count = len(scholar_results)
+                all_results.extend(scholar_results)
+                print(f"Found {scholar_count} results from Google Scholar")
+            except ValueError as e:
+                print(f"Skipping Google Scholar: {e}")
+
+        # Deduplicate
+        print("Deduplicating results...")
+        unique_results = self._deduplicate_results(all_results)
+        print(f"Total unique results: {len(unique_results)}")
+
+        # Rank and return top K
+        print(f"Ranking and selecting top {top_k} results...")
+        top_results = rank_results(unique_results, k=top_k)
+
+        return {
+            "queries": queries,
+            "results": top_results,
+            "openalex_count": openalex_count,
+            "scholar_count": scholar_count,
+            "total_unique": len(unique_results),
+        }

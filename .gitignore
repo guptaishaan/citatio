@@ -1,0 +1,67 @@
+# API Keys and Secrets
+.env
+.env.*
+*.env
+.secrets
+secrets.*
+*_api_key*
+*_apikey*
+api_key*
+apikey*
+
+# OpenAlex
+openalex_key*
+openalex.key
+.openalex
+
+# OpenAI / ChatGPT
+openai_key*
+openai.key
+.openai
+chatgpt_key*
+
+# Anthropic / Claude
+anthropic_key*
+anthropic.key
+claude_key*
+claude.key
+.anthropic
+
+# Google / Gemini
+google_key*
+google.key
+gemini_key*
+gemini.key
+.google
+
+# Claude Code
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+.egg-info/
+dist/
+build/
+*.egg
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
