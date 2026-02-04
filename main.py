@@ -2,7 +2,12 @@
 """Terminal interface for Research Paper Discovery Pipeline."""
 
 import argparse
+import csv
+import json
 import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any
 
 from dotenv import load_dotenv
 
@@ -45,6 +50,130 @@ def format_result(i: int, result: dict) -> str:
         lines.append(f"\nAbstract: {abstract}")
 
     return "\n".join(lines)
+
+
+def save_results(
+    results: dict[str, Any],
+    filepath: str,
+    include_raw: bool = False,
+) -> str:
+    """Save search results to a file.
+
+    Args:
+        results: Pipeline results dictionary
+        filepath: Output file path (supports .json and .csv)
+        include_raw: Whether to include raw API responses (JSON only)
+
+    Returns:
+        Absolute path of saved file
+
+    Raises:
+        ValueError: If file format is not supported
+    """
+    path = Path(filepath)
+    suffix = path.suffix.lower()
+
+    # Prepare results for export (optionally strip raw data)
+    export_results = []
+    for r in results["results"]:
+        item = {k: v for k, v in r.items() if k != "raw" or include_raw}
+        export_results.append(item)
+
+    if suffix == ".json":
+        output = {
+            "exported_at": datetime.now().isoformat(),
+            "queries": results["queries"],
+            "statistics": {
+                "openalex_count": results["openalex_count"],
+                "scholar_count": results["scholar_count"],
+                "total_unique": results["total_unique"],
+                "returned": len(results["results"]),
+            },
+            "results": export_results,
+        }
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(output, f, indent=2, ensure_ascii=False)
+
+    elif suffix == ".csv":
+        fieldnames = [
+            "title",
+            "authors",
+            "year",
+            "abstract",
+            "doi",
+            "url",
+            "source",
+            "citations",
+        ]
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+            writer.writeheader()
+            for r in export_results:
+                row = r.copy()
+                # Convert authors list to string
+                if isinstance(row.get("authors"), list):
+                    row["authors"] = "; ".join(row["authors"])
+                writer.writerow(row)
+
+    else:
+        raise ValueError(
+            f"Unsupported file format: {suffix}. Use .json or .csv"
+        )
+
+    return str(path.resolve())
+
+
+def interactive_command_loop(results: dict[str, Any]) -> None:
+    """Interactive command loop for post-search actions.
+
+    Args:
+        results: Pipeline results dictionary
+    """
+    print("-" * 60)
+    print("Commands: save <filename.json|.csv>  |  quit")
+    print("-" * 60)
+
+    while True:
+        try:
+            command = input("> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+
+        if not command:
+            continue
+
+        parts = command.split(maxsplit=1)
+        cmd = parts[0].lower()
+
+        if cmd in ("quit", "exit", "q"):
+            break
+
+        elif cmd == "save":
+            if len(parts) < 2:
+                print("Usage: save <filename.json|.csv>")
+                print("  Example: save results.json")
+                print("  Example: save my_papers.csv")
+                continue
+
+            filename = parts[1]
+            try:
+                saved_path = save_results(results, filename)
+                print(f"Results saved to: {saved_path}")
+            except ValueError as e:
+                print(f"Error: {e}")
+            except IOError as e:
+                print(f"Error writing file: {e}")
+
+        elif cmd == "help":
+            print("Available commands:")
+            print("  save <filename.json>  - Save results as JSON")
+            print("  save <filename.csv>   - Save results as CSV")
+            print("  quit                  - Exit the program")
+
+        else:
+            print(f"Unknown command: {cmd}")
+            print("Type 'help' for available commands")
 
 
 def main():
@@ -194,6 +323,9 @@ Examples:
         print(format_result(i, result))
 
     print("\n")
+
+    # Enter interactive command loop
+    interactive_command_loop(results)
 
 
 if __name__ == "__main__":
