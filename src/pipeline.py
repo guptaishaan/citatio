@@ -9,7 +9,7 @@ from .llm import (
     DeepSeekQueryGenerator,
 )
 from .search import OpenAlexClient, GoogleScholarClient
-from .ranking import rank_results
+from .ranking import rank_candidates
 
 
 class ResearchPipeline:
@@ -164,6 +164,7 @@ class ResearchPipeline:
         self,
         proposal: str,
         llm_provider: str = "openai",
+        llm_kwargs: dict[str, Any] | None = None,
         top_k: int = 10,
         openalex_per_page: int = 25,
         scholar_num: int = 10,
@@ -192,7 +193,7 @@ class ResearchPipeline:
         """
         # Generate queries
         print(f"Generating queries using {llm_provider}...")
-        queries = self.generate_queries(proposal, llm_provider)
+        queries = self.generate_queries(proposal, llm_provider, **(llm_kwargs or {}))
         print(f"Generated {len(queries)} queries")
 
         all_results = []
@@ -229,10 +230,11 @@ class ResearchPipeline:
 
         # Rank and return top K
         print(f"Ranking and selecting top {top_k} results...")
-        top_results = rank_results(unique_results, k=top_k)
+        top_results = rank_candidates(query_text=proposal, candidates=unique_results, top_k=top_k)
 
         return {
             "queries": queries,
+            "candidates": unique_results,
             "results": top_results,
             "openalex_count": openalex_count,
             "scholar_count": scholar_count,
