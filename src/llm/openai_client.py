@@ -1,6 +1,7 @@
 """OpenAI ChatGPT integration for query generation."""
 
 import os
+from typing import Optional
 
 from openai import OpenAI
 
@@ -13,7 +14,7 @@ class OpenAIQueryGenerator(QueryGenerator):
     def __init__(
         self,
         model: str = "gpt-4o-mini",
-        api_key: str | None = None,
+        api_key: Optional[str] = None,
     ):
         """Initialize OpenAI client.
 
