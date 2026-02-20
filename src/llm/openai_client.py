@@ -5,7 +5,7 @@ from typing import Optional
 
 from openai import OpenAI
 
-from .base import QueryGenerator, QUERY_GENERATION_PROMPT
+from .base import QueryGenerator, CLAIM_QUERY_PROMPT
 
 
 class OpenAIQueryGenerator(QueryGenerator):
@@ -25,19 +25,19 @@ class OpenAIQueryGenerator(QueryGenerator):
         self.model = model
         self.client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"))
 
-    def generate_queries(self, proposal: str) -> list[str]:
+    def generate_queries(self, excerpt: str) -> list[str]:
         """Generate search queries using ChatGPT.
 
         Args:
-            proposal: Research proposal text
+            excerpt: Research paper excerpt from Introduction/Literature Review
 
         Returns:
-            List of search queries
+            List of search queries, one per distinct claim
 
         Raises:
             RuntimeError: If API call fails
         """
-        prompt = QUERY_GENERATION_PROMPT.format(proposal=proposal)
+        prompt = CLAIM_QUERY_PROMPT.format(excerpt=excerpt)
 
         try:
             response = self.client.chat.completions.create(
@@ -45,15 +45,22 @@ class OpenAIQueryGenerator(QueryGenerator):
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are an expert research assistant helping generate academic search queries.",
+                        "content": "You are an expert research assistant. Generate ONLY search queries, one per line, with no explanations or extra text.",
                     },
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0.7,
-                max_tokens=500,
+                max_tokens=2000,  # Increased for multiple claims
             )
         except Exception as e:
             raise RuntimeError(f"OpenAI API call failed: {e}")
 
         content = response.choices[0].message.content or ""
-        return self._parse_queries(content)
+        queries = self._parse_queries(content)
+        
+        # Debug: log raw response if no queries parsed
+        if not queries:
+            print(f"Warning: No queries parsed from LLM response. Raw response preview:")
+            print(f"  {content[:200]}...")
+        
+        return queries

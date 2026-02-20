@@ -23,12 +23,12 @@ from __future__ import annotations
 
 from collections import deque
 import re
-from typing import Any, Iterable
+from typing import Any, Iterable, Optional
 
 
 def build_citation_graph(
     papers: list[dict],
-    focus_ids: set[str] | None = None,
+    focus_ids: Optional[set[str]] = None,
     threshold: float = 0.2,
     focus_edge_boost: float = 2.0,
 ) -> dict:
@@ -94,7 +94,7 @@ def build_citation_graph(
 
 def prune_graph_edges(
     graph: dict,
-    focus_ids: set[str] | None = None,
+    focus_ids: Optional[set[str]] = None,
     max_edges_per_node: int = 3,
     focus_max_edges_per_node: int = 8,
 ) -> dict:
@@ -185,7 +185,7 @@ def prune_graph_edges(
 
 def graph_to_dot(
     graph: dict,
-    labels_by_id: dict[str, str] | None = None,
+    labels_by_id: Optional[dict[str, str]] = None,
 ) -> str:
     nodes = graph.get("nodes")
     edges = graph.get("edges")
@@ -239,7 +239,7 @@ def graph_to_dot(
     return "\n".join(lines) + "\n"
 
 
-def _paper_id(paper: dict) -> str | None:
+def _paper_id(paper: dict) -> Optional[str]:
     pid = paper.get("id")
     if isinstance(pid, str) and pid.strip():
         return pid.strip()

@@ -2,7 +2,7 @@
 
 import requests
 
-from .base import QueryGenerator, QUERY_GENERATION_PROMPT
+from .base import QueryGenerator, CLAIM_QUERY_PROMPT
 
 
 class OllamaQueryGenerator(QueryGenerator):
@@ -22,20 +22,20 @@ class OllamaQueryGenerator(QueryGenerator):
         self.model = model
         self.base_url = base_url.rstrip("/")
 
-    def generate_queries(self, proposal: str) -> list[str]:
+    def generate_queries(self, excerpt: str) -> list[str]:
         """Generate search queries using Ollama.
 
         Args:
-            proposal: Research proposal text
+            excerpt: Research paper excerpt from Introduction/Literature Review
 
         Returns:
-            List of search queries
+            List of search queries, one per distinct claim
 
         Raises:
             ConnectionError: If Ollama is not running
             RuntimeError: If generation fails
         """
-        prompt = QUERY_GENERATION_PROMPT.format(proposal=proposal)
+        prompt = CLAIM_QUERY_PROMPT.format(excerpt=excerpt)
 
         try:
             response = requests.post(

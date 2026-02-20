@@ -2,13 +2,13 @@
 
 import math
 import re
-from typing import Any
+from typing import Any, Optional
 
 
 def rank_candidates(
     query_text: str,
     candidates: list[dict],
-    target_year: int | None = None,
+    target_year: Optional[int] = None,
     top_k: int = 20,
 ) -> list[dict]:
     """Deduplicate candidates and rank them using token overlap with the query, a weak citation signal, and a small type bonus.
@@ -83,7 +83,7 @@ def _deduplicate_candidates(candidates: list[dict]) -> list[dict]:
     return kept
 
 
-def _filter_by_year(candidates: list[dict], target_year: int | None) -> list[dict]:
+def _filter_by_year(candidates: list[dict], target_year: Optional[int]) -> list[dict]:
     if target_year is None:
         return candidates
     out: list[dict] = []
@@ -97,7 +97,7 @@ def _filter_by_year(candidates: list[dict], target_year: int | None) -> list[dic
     return out
 
 
-def _dedup_key(cand: dict) -> str | None:
+def _dedup_key(cand: dict) -> Optional[str]:
     doi = cand.get("doi")
     if isinstance(doi, str) and doi.strip():
         d = doi.strip().lower()
@@ -181,7 +181,7 @@ def _citation_score(cand: dict, max_log: float) -> float:
     return min(1.0, max(0.0, _citation_log(cand) / max_log))
 
 
-def _type_label(cand: dict) -> str | None:
+def _type_label(cand: dict) -> Optional[str]:
     wt = cand.get("work_type")
     if isinstance(wt, str) and wt.strip():
         return wt.strip().lower()
@@ -235,7 +235,7 @@ def _safe_int(x: Any, default: int = 0) -> int:
 def rank_results(
     works: list[dict[str, Any]],
     k: int = 10,
-    algorithm: Any | None = None,
+    algorithm: Optional[Any] = None,
 ) -> list[dict[str, Any]]:
     """Rank works and return top K results.
 

@@ -1,7 +1,7 @@
 """OpenAlex API client for academic paper search."""
 
 import os
-from typing import Any
+from typing import Any, Optional
 
 import requests
 
@@ -11,7 +11,7 @@ class OpenAlexClient:
 
     BASE_URL = "https://api.openalex.org"
 
-    def __init__(self, api_key: str | None = None, email: str | None = None):
+    def __init__(self, api_key: Optional[str] = None, email: Optional[str] = None):
         """Initialize OpenAlex client.
 
         Args:
@@ -29,9 +29,9 @@ class OpenAlexClient:
         query: str,
         per_page: int = 25,
         page: int = 1,
-        filter: str | None = None,
-        sort: str | None = None,
-        from_publication_date: str | None = None,
+        filter: Optional[str] = None,
+        sort: Optional[str] = None,
+        from_publication_date: Optional[str] = None,
     ) -> list[dict[str, Any]]:
         """Search for works in OpenAlex.
 
@@ -111,8 +111,8 @@ class OpenAlexClient:
         }
 
     def _reconstruct_abstract(
-        self, inverted_index: dict[str, list[int]] | None
-    ) -> str | None:
+        self, inverted_index: Optional[dict[str, list[int]]]
+    ) -> Optional[str]:
         """Reconstruct abstract from OpenAlex inverted index format.
 
         Args:

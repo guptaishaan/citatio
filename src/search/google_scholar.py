@@ -1,7 +1,7 @@
 """Google Scholar search via SerpAPI."""
 
 import os
-from typing import Any
+from typing import Any, Optional
 
 import requests
 
@@ -11,7 +11,7 @@ class GoogleScholarClient:
 
     BASE_URL = "https://serpapi.com/search"
 
-    def __init__(self, api_key: str | None = None):
+    def __init__(self, api_key: Optional[str] = None):
         """Initialize Google Scholar client.
 
         Args:
@@ -28,7 +28,7 @@ class GoogleScholarClient:
         query: str,
         num: int = 10,
         start: int = 0,
-        as_ylo: int | None = None,
+        as_ylo: Optional[int] = None,
     ) -> list[dict[str, Any]]:
         """Search Google Scholar.
 

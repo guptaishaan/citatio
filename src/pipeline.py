@@ -1,6 +1,6 @@
 """Main pipeline orchestrator for research paper discovery."""
 
-from typing import Any
+from typing import Any, Optional
 
 from .llm import (
     QueryGenerator,
@@ -42,19 +42,19 @@ class ResearchPipeline:
 
     def generate_queries(
         self,
-        proposal: str,
+        excerpt: str,
         llm_provider: str = "openai",
         **llm_kwargs,
     ) -> list[str]:
-        """Generate search queries from research proposal.
+        """Generate search queries from research paper excerpt.
 
         Args:
-            proposal: Research proposal text
+            excerpt: Research paper excerpt from Introduction/Literature Review section
             llm_provider: LLM provider name ("ollama", "openai", "deepseek")
             **llm_kwargs: Additional arguments for LLM constructor
 
         Returns:
-            List of generated search queries
+            List of generated search queries, one per distinct claim
 
         Raises:
             ValueError: If unknown LLM provider
@@ -66,7 +66,7 @@ class ResearchPipeline:
             )
 
         generator = self.LLM_PROVIDERS[llm_provider](**llm_kwargs)
-        return generator.generate_queries(proposal)
+        return generator.generate_queries(excerpt)
 
     def search_openalex(
         self,
@@ -91,6 +91,10 @@ class ResearchPipeline:
             try:
                 results = self.openalex.search_works(query, per_page=per_page, **kwargs)
                 for result in results:
+                    # Attach originating query so we can trace results back to claims
+                    if "matched_query" not in result:
+                        result["matched_query"] = query
+
                     # Deduplicate by OpenAlex ID
                     work_id = result.get("raw", {}).get("id")
                     if work_id and work_id not in seen_ids:
@@ -124,6 +128,10 @@ class ResearchPipeline:
             try:
                 results = self.google_scholar.search(query, num=num, **kwargs)
                 for result in results:
+                    # Attach originating query so we can trace results back to claims
+                    if "matched_query" not in result:
+                        result["matched_query"] = query
+
                     # Deduplicate by URL
                     url = result.get("url")
                     if url and url not in seen_urls:
@@ -162,9 +170,9 @@ class ResearchPipeline:
 
     def run(
         self,
-        proposal: str,
+        excerpt: str,
         llm_provider: str = "openai",
-        llm_kwargs: dict[str, Any] | None = None,
+        llm_kwargs: Optional[dict[str, Any]] = None,
         top_k: int = 10,
         openalex_per_page: int = 25,
         scholar_num: int = 10,
@@ -175,7 +183,7 @@ class ResearchPipeline:
         """Run the full research discovery pipeline.
 
         Args:
-            proposal: Research proposal text (~200 words)
+            excerpt: Research paper excerpt from Introduction/Literature Review section
             llm_provider: LLM provider for query generation
             top_k: Number of top results to return
             openalex_per_page: Results per query for OpenAlex
@@ -186,15 +194,30 @@ class ResearchPipeline:
 
         Returns:
             Dictionary containing:
-            - queries: Generated search queries
+            - queries: Generated search queries (one per distinct claim)
             - results: Top K ranked results
             - openalex_count: Number of OpenAlex results
             - scholar_count: Number of Google Scholar results
         """
         # Generate queries
         print(f"Generating queries using {llm_provider}...")
-        queries = self.generate_queries(proposal, llm_provider, **(llm_kwargs or {}))
+        queries = self.generate_queries(excerpt, llm_provider, **(llm_kwargs or {}))
+        
+        if not queries:
+            raise ValueError(
+                "No queries generated. The LLM may have failed to parse the excerpt, "
+                "or the response format was unexpected. Try checking the excerpt format."
+            )
+        
         print(f"Generated {len(queries)} queries")
+        # Debug: show first few queries
+        if len(queries) <= 5:
+            for i, q in enumerate(queries, 1):
+                print(f"  {i}. {q[:80]}...")
+        else:
+            print("  First 3 queries:")
+            for i, q in enumerate(queries[:3], 1):
+                print(f"  {i}. {q[:80]}...")
 
         all_results = []
         openalex_count = 0
@@ -230,11 +253,12 @@ class ResearchPipeline:
 
         # Rank and return top K
         print(f"Ranking and selecting top {top_k} results...")
-        top_results = rank_candidates(query_text=proposal, candidates=unique_results, top_k=top_k)
+        top_results = rank_candidates(query_text=excerpt, candidates=unique_results, top_k=top_k)
 
         return {
             "queries": queries,
             "candidates": unique_results,
+            "all_results": all_results,
             "results": top_results,
             "openalex_count": openalex_count,
             "scholar_count": scholar_count,

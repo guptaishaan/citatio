@@ -13,6 +13,11 @@ from typing import Any
 from dotenv import load_dotenv
 
 from src.citation_graph import build_citation_graph, graph_to_dot, prune_graph_edges
+from src.pdf_extractor import (
+    extract_text_from_pdf,
+    extract_intro_lit_review,
+    process_pdf_folder,
+)
 from src.pipeline import ResearchPipeline
 
 
@@ -118,7 +123,10 @@ def save_results(
             json.dump(output, f, indent=2, ensure_ascii=False)
 
     elif suffix == ".csv":
+        # For CSV we want one row per (claim/query, paper) pair.
+        # First column: the originating claim/query string.
         fieldnames = [
+            "claim_query",
             "title",
             "authors",
             "year",
@@ -133,6 +141,8 @@ def save_results(
             writer.writeheader()
             for r in export_results:
                 row = r.copy()
+                # Attach originating claim/query if available
+                row["claim_query"] = r.get("matched_query") or ""
                 # Convert authors list to string
                 if isinstance(row.get("authors"), list):
                     row["authors"] = "; ".join(row["authors"])
@@ -205,9 +215,17 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python main.py --provider openai --top-k 10
-  python main.py --provider ollama --model llama3.2
-  python main.py --provider deepseek --openalex-only
+  # Process a single PDF
+  python main.py --pdf paper.pdf
+  python main.py --pdf paper.pdf --extract-sections
+  
+  # Process all PDFs in a folder
+  python main.py --pdf-folder ./papers/
+  python main.py --pdf-folder ./papers/ --extract-sections
+  
+  # Text input (backward compatible)
+  python main.py --excerpt "text here"
+  python main.py --provider deepseek --model deepseek-chat
         """,
     )
 
@@ -215,8 +233,8 @@ Examples:
         "--provider",
         "-p",
         choices=["ollama", "openai", "deepseek"],
-        default="openai",
-        help="LLM provider for query generation (default: openai)",
+        default="deepseek",
+        help="LLM provider for query generation (default: deepseek)",
     )
 
     parser.add_argument(
@@ -260,9 +278,35 @@ Examples:
     )
 
     parser.add_argument(
+        "--excerpt",
+        "-e",
+        dest="excerpt",
+        help="Research paper excerpt from Introduction/Literature Review (text input)",
+    )
+    # Keep --proposal for backward compatibility
+    parser.add_argument(
         "--proposal",
         "-P",
-        help="Research proposal text (if not provided, will prompt interactively)",
+        dest="excerpt",
+        help="(Deprecated: use --excerpt) Research paper excerpt",
+    )
+
+    parser.add_argument(
+        "--pdf",
+        dest="pdf_file",
+        help="Path to a single PDF file to process",
+    )
+
+    parser.add_argument(
+        "--pdf-folder",
+        dest="pdf_folder",
+        help="Path to folder containing PDF files to process",
+    )
+
+    parser.add_argument(
+        "--extract-sections",
+        action="store_true",
+        help="Attempt to extract only Introduction/Literature Review sections from PDFs (default: use full text)",
     )
 
     parser.add_argument(
@@ -282,11 +326,68 @@ Examples:
     # Load environment variables
     load_dotenv()
 
-    # Get proposal
-    if args.proposal:
-        proposal = args.proposal
+    # Get excerpt from various sources
+    excerpt = None
+    source_name = None
+
+    # Priority: PDF folder > PDF file > text excerpt > interactive input
+    if args.pdf_folder:
+        folder_path = Path(args.pdf_folder)
+        print(f"Processing PDFs from folder: {folder_path}")
+        print("-" * 40)
+        
+        pdf_results = process_pdf_folder(folder_path)
+        if not pdf_results:
+            print("Error: No PDFs could be processed", file=sys.stderr)
+            sys.exit(1)
+        
+        # Combine all PDF texts
+        texts = []
+        for filename, text in pdf_results:
+            if args.extract_sections:
+                extracted = extract_intro_lit_review(text)
+                if extracted:
+                    texts.append(f"=== {filename} ===\n{extracted}")
+                    print(f"  ✓ Extracted Introduction/Literature Review from {filename}")
+                else:
+                    texts.append(f"=== {filename} ===\n{text}")
+                    print(f"  ⚠ Could not find sections in {filename}, using full text")
+            else:
+                texts.append(f"=== {filename} ===\n{text}")
+        
+        excerpt = "\n\n".join(texts)
+        source_name = f"{len(pdf_results)} PDF(s) from {folder_path.name}"
+
+    elif args.pdf_file:
+        pdf_path = Path(args.pdf_file)
+        print(f"Processing PDF: {pdf_path}")
+        print("-" * 40)
+        
+        try:
+            text = extract_text_from_pdf(pdf_path)
+            if args.extract_sections:
+                extracted = extract_intro_lit_review(text)
+                if extracted:
+                    excerpt = extracted
+                    print(f"✓ Extracted Introduction/Literature Review section")
+                else:
+                    excerpt = text
+                    print(f"⚠ Could not find sections, using full text")
+            else:
+                excerpt = text
+            source_name = pdf_path.name
+            print(f"✓ Extracted {len(text)} characters")
+        except Exception as e:
+            print(f"Error processing PDF: {e}", file=sys.stderr)
+            sys.exit(1)
+
+    elif args.excerpt:
+        excerpt = args.excerpt
+        source_name = "command-line argument"
+
     else:
-        print("Enter your research proposal (press Enter twice to finish):")
+        print("Enter your research paper excerpt from Introduction/Literature Review (press Enter twice to finish):")
+        print("Or use --pdf <file> or --pdf-folder <folder> to process PDFs")
         print("-" * 40)
         lines = []
         while True:
@@ -297,15 +398,20 @@ Examples:
                 lines.append(line)
             except EOFError:
                 break
-        proposal = "\n".join(lines).strip()
+        excerpt = "\n".join(lines).strip()
+        source_name = "interactive input"
 
-    if not proposal:
-        print("Error: No proposal provided", file=sys.stderr)
+    if not excerpt:
+        print("Error: No excerpt provided", file=sys.stderr)
         sys.exit(1)
 
-    print(f"\nProposal ({len(proposal.split())} words):")
+    print(f"\n{'Source' if source_name else 'Excerpt'} ({len(excerpt.split())} words):")
     print("-" * 40)
-    print(proposal)
+    if len(excerpt) > 500:
+        print(excerpt[:500] + "...")
+        print(f"[... {len(excerpt) - 500} more characters ...]")
+    else:
+        print(excerpt)
     print("-" * 40)
 
     # Initialize pipeline
@@ -323,7 +429,7 @@ Examples:
     try:
         # Run pipeline
         results = pipeline.run(
-            proposal=proposal,
+            excerpt=excerpt,
             llm_provider=args.provider,
             llm_kwargs=llm_kwargs,
             top_k=args.top_k,
@@ -371,9 +477,9 @@ Examples:
         run_txt.append(f"model={args.model or ''}")
         run_txt.append(f"top_k={args.top_k}")
         run_txt.append("")
-        run_txt.append("PROPOSAL")
+        run_txt.append("EXCERPT")
         run_txt.append("-" * 40)
-        run_txt.append(proposal)
+        run_txt.append(excerpt)
         run_txt.append("-" * 40)
         run_txt.append("")
         run_txt.append("GENERATED QUERIES")
