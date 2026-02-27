@@ -8,7 +8,7 @@ from .llm import (
     OpenAIQueryGenerator,
     DeepSeekQueryGenerator,
 )
-from .search import OpenAlexClient, GoogleScholarClient
+from .search import OpenAlexClient, GoogleScholarClient, SemanticScholarClient
 from .ranking import rank_candidates
 
 
@@ -25,6 +25,7 @@ class ResearchPipeline:
         """Initialize pipeline with search clients."""
         self._openalex = None
         self._google_scholar = None
+        self._semantic_scholar = None
 
     @property
     def openalex(self) -> OpenAlexClient:
@@ -39,6 +40,13 @@ class ResearchPipeline:
         if self._google_scholar is None:
             self._google_scholar = GoogleScholarClient()
         return self._google_scholar
+
+    @property
+    def semantic_scholar(self) -> SemanticScholarClient:
+        """Lazy-load Semantic Scholar client."""
+        if self._semantic_scholar is None:
+            self._semantic_scholar = SemanticScholarClient()
+        return self._semantic_scholar
 
     def generate_queries(
         self,
@@ -142,6 +150,42 @@ class ResearchPipeline:
 
         return all_results
 
+    def search_semantic_scholar(
+        self,
+        queries: list[str],
+        limit: int = 20,
+        **kwargs,
+    ) -> list[dict[str, Any]]:
+        """Search Semantic Scholar for all queries.
+
+        Args:
+            queries: List of search queries
+            limit: Results per query
+            **kwargs: Additional Semantic Scholar search parameters
+
+        Returns:
+            Combined list of results from all queries
+        """
+        all_results = []
+        seen_ids = set()
+
+        for query in queries:
+            try:
+                results = self.semantic_scholar.search(query, limit=limit, **kwargs)
+                for result in results:
+                    if "matched_query" not in result:
+                        result["matched_query"] = query
+
+                    # Deduplicate by Semantic Scholar paperId
+                    paper_id = result.get("raw", {}).get("paperId")
+                    if paper_id and paper_id not in seen_ids:
+                        seen_ids.add(paper_id)
+                        all_results.append(result)
+            except Exception as e:
+                print(f"Warning: Semantic Scholar search failed for query '{query}': {e}")
+
+        return all_results
+
     def _deduplicate_results(
         self,
         results: list[dict[str, Any]],
@@ -176,8 +220,10 @@ class ResearchPipeline:
         top_k: int = 10,
         openalex_per_page: int = 25,
         scholar_num: int = 10,
+        s2_limit: int = 20,
         search_openalex: bool = True,
         search_scholar: bool = True,
+        search_s2: bool = True,
         **search_kwargs,
     ) -> dict[str, Any]:
         """Run the full research discovery pipeline.
@@ -188,8 +234,10 @@ class ResearchPipeline:
             top_k: Number of top results to return per claim
             openalex_per_page: Results per query for OpenAlex
             scholar_num: Results per query for Google Scholar
+            s2_limit: Results per query for Semantic Scholar
             search_openalex: Whether to search OpenAlex
             search_scholar: Whether to search Google Scholar
+            search_s2: Whether to search Semantic Scholar
             **search_kwargs: Additional search parameters
 
         Returns:
@@ -199,6 +247,7 @@ class ResearchPipeline:
             - candidates: Union of all per-claim candidates (for citation graph)
             - openalex_count: Total OpenAlex results across all claims
             - scholar_count: Total Google Scholar results across all claims
+            - s2_count: Total Semantic Scholar results across all claims
         """
         # Generate queries
         print(f"Generating queries using {llm_provider}...")
@@ -224,6 +273,7 @@ class ResearchPipeline:
         all_candidates = []
         openalex_count = 0
         scholar_count = 0
+        s2_count = 0
 
         for qi, query in enumerate(queries, 1):
             print(f"\n--- Claim {qi}/{len(queries)} ---")
@@ -250,6 +300,15 @@ class ResearchPipeline:
                 except ValueError as e:
                     print(f"  Skipping Google Scholar: {e}")
 
+            # Search Semantic Scholar for this claim
+            if search_s2:
+                s2_results = self.search_semantic_scholar(
+                    [query], limit=s2_limit, **search_kwargs
+                )
+                s2_count += len(s2_results)
+                query_results.extend(s2_results)
+                print(f"  Semantic Scholar: {len(s2_results)} results")
+
             # Deduplicate within this claim's pool
             unique = self._deduplicate_results(query_results)
             print(f"  Unique: {len(unique)}")
@@ -270,5 +329,6 @@ class ResearchPipeline:
             "candidates": all_candidates,
             "openalex_count": openalex_count,
             "scholar_count": scholar_count,
+            "s2_count": s2_count,
             "total_unique": len(all_candidates),
         }

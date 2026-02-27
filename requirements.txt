@@ -2,3 +2,7 @@ requests>=2.31.0
 python-dotenv>=1.0.0
 openai>=1.0.0
 pdfplumber>=0.10.0
+lxml>=5.0.0
+nltk>=3.8.0
+bottleneck
+pandas

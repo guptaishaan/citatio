@@ -2,5 +2,6 @@
 
 from .openalex import OpenAlexClient
 from .google_scholar import GoogleScholarClient
+from .semantic_scholar import SemanticScholarClient
 
-__all__ = ["OpenAlexClient", "GoogleScholarClient"]
+__all__ = ["OpenAlexClient", "GoogleScholarClient", "SemanticScholarClient"]

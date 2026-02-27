@@ -108,6 +108,7 @@ def _save_results_to_dir(
         "statistics": {
             "openalex_count": results["openalex_count"],
             "scholar_count": results["scholar_count"],
+            "s2_count": results["s2_count"],
             "total_unique": results["total_unique"],
         },
         "claims": export_claims,
@@ -265,15 +266,28 @@ Examples:
     )
 
     parser.add_argument(
+        "--s2-limit",
+        type=int,
+        default=20,
+        help="Results per query for Semantic Scholar (default: 20)",
+    )
+
+    parser.add_argument(
         "--openalex-only",
         action="store_true",
-        help="Only search OpenAlex (skip Google Scholar)",
+        help="Only search OpenAlex (skip Google Scholar and Semantic Scholar)",
     )
 
     parser.add_argument(
         "--scholar-only",
         action="store_true",
-        help="Only search Google Scholar (skip OpenAlex)",
+        help="Only search Google Scholar (skip OpenAlex and Semantic Scholar)",
+    )
+
+    parser.add_argument(
+        "--s2-only",
+        action="store_true",
+        help="Only search Semantic Scholar (skip OpenAlex and Google Scholar)",
     )
 
     parser.add_argument(
@@ -422,8 +436,9 @@ Examples:
         llm_kwargs["model"] = args.model
 
     # Determine which sources to search
-    search_openalex = not args.scholar_only
-    search_scholar = not args.openalex_only
+    search_openalex = not args.scholar_only and not args.s2_only
+    search_scholar = not args.openalex_only and not args.s2_only
+    search_s2 = not args.openalex_only and not args.scholar_only
 
     try:
         # Run pipeline
@@ -434,8 +449,10 @@ Examples:
             top_k=args.top_k,
             openalex_per_page=args.openalex_limit,
             scholar_num=args.scholar_limit,
+            s2_limit=args.s2_limit,
             search_openalex=search_openalex,
             search_scholar=search_scholar,
+            search_s2=search_s2,
         )
     except Exception as e:
         print(f"\nError: {e}", file=sys.stderr)
@@ -453,6 +470,7 @@ Examples:
     print("=" * 60)
     print(f"  OpenAlex results: {results['openalex_count']}")
     print(f"  Google Scholar results: {results['scholar_count']}")
+    print(f"  Semantic Scholar results: {results['s2_count']}")
     print(f"  Total unique candidates: {results['total_unique']}")
 
     print("\n" + "=" * 60)
@@ -489,6 +507,7 @@ Examples:
         run_txt.append("SEARCH STATISTICS")
         run_txt.append(f"openalex_count={results.get('openalex_count')}")
         run_txt.append(f"scholar_count={results.get('scholar_count')}")
+        run_txt.append(f"s2_count={results.get('s2_count')}")
         run_txt.append(f"total_unique={results.get('total_unique')}")
         run_txt.append("")
         run_txt.append("RESULTS BY CLAIM")
