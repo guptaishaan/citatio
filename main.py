@@ -80,80 +80,89 @@ def format_result(i: int, result: dict) -> str:
     return "\n".join(lines)
 
 
-def save_results(
+def _save_results_to_dir(
     results: dict[str, Any],
-    filepath: str,
+    run_dir: Path,
     include_raw: bool = False,
-) -> str:
-    """Save search results to a file.
+) -> None:
+    """Write results.json and results.csv into an existing directory.
 
     Args:
-        results: Pipeline results dictionary
-        filepath: Output file path (supports .json and .csv)
+        results: Pipeline results dictionary (must contain "claims" key)
+        run_dir: Target directory (must already exist)
         include_raw: Whether to include raw API responses (JSON only)
-
-    Returns:
-        Absolute path of saved file
-
-    Raises:
-        ValueError: If file format is not supported
     """
-    path = Path(filepath)
-    suffix = path.suffix.lower()
+    # Build per-claim export structure (optionally strip raw data)
+    export_claims = []
+    for claim_obj in results["claims"]:
+        export_results = []
+        for r in claim_obj["results"]:
+            item = {k: v for k, v in r.items() if k != "raw" or include_raw}
+            export_results.append(item)
+        export_claims.append({"claim": claim_obj["claim"], "results": export_results})
 
-    # Prepare results for export (optionally strip raw data)
-    export_results = []
-    for r in results["results"]:
-        item = {k: v for k, v in r.items() if k != "raw" or include_raw}
-        export_results.append(item)
+    # Save JSON
+    output = {
+        "exported_at": datetime.now().isoformat(),
+        "queries": results["queries"],
+        "statistics": {
+            "openalex_count": results["openalex_count"],
+            "scholar_count": results["scholar_count"],
+            "total_unique": results["total_unique"],
+        },
+        "claims": export_claims,
+    }
+    with open(run_dir / "results.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
 
-    if suffix == ".json":
-        output = {
-            "exported_at": datetime.now().isoformat(),
-            "queries": results["queries"],
-            "statistics": {
-                "openalex_count": results["openalex_count"],
-                "scholar_count": results["scholar_count"],
-                "total_unique": results["total_unique"],
-                "returned": len(results["results"]),
-            },
-            "results": export_results,
-        }
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(output, f, indent=2, ensure_ascii=False)
-
-    elif suffix == ".csv":
-        # For CSV we want one row per (claim/query, paper) pair.
-        # First column: the originating claim/query string.
-        fieldnames = [
-            "claim_query",
-            "title",
-            "authors",
-            "year",
-            "abstract",
-            "doi",
-            "url",
-            "source",
-            "citations",
-        ]
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
-            writer.writeheader()
-            for r in export_results:
+    # Save CSV — one row per (claim, paper) pair
+    fieldnames = [
+        "claim_query",
+        "title",
+        "authors",
+        "year",
+        "abstract",
+        "doi",
+        "url",
+        "source",
+        "citations",
+    ]
+    with open(run_dir / "results.csv", "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for claim_obj in export_claims:
+            for r in claim_obj["results"]:
                 row = r.copy()
-                # Attach originating claim/query if available
-                row["claim_query"] = r.get("matched_query") or ""
-                # Convert authors list to string
+                row["claim_query"] = claim_obj["claim"]
                 if isinstance(row.get("authors"), list):
                     row["authors"] = "; ".join(row["authors"])
                 writer.writerow(row)
 
-    else:
-        raise ValueError(
-            f"Unsupported file format: {suffix}. Use .json or .csv"
-        )
 
-    return str(path.resolve())
+def save_results(
+    results: dict[str, Any],
+    out_base: str = "outputs",
+    include_raw: bool = False,
+) -> str:
+    """Save search results as a timestamped run inside the outputs directory.
+
+    Creates outputs/run_<timestamp>/ containing results.json and results.csv.
+
+    Args:
+        results: Pipeline results dictionary
+        out_base: Base output directory (default: outputs)
+        include_raw: Whether to include raw API responses (JSON only)
+
+    Returns:
+        Absolute path of the created run directory
+    """
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_dir = Path(out_base) / f"run_{stamp}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    _save_results_to_dir(results, run_dir, include_raw=include_raw)
+
+    return str(run_dir.resolve())
 
 
 def interactive_command_loop(results: dict[str, Any]) -> None:
@@ -163,7 +172,7 @@ def interactive_command_loop(results: dict[str, Any]) -> None:
         results: Pipeline results dictionary
     """
     print("-" * 60)
-    print("Commands: save <filename.json|.csv>  |  quit")
+    print("Commands: save  |  quit")
     print("-" * 60)
 
     while True:
@@ -183,26 +192,16 @@ def interactive_command_loop(results: dict[str, Any]) -> None:
             break
 
         elif cmd == "save":
-            if len(parts) < 2:
-                print("Usage: save <filename.json|.csv>")
-                print("  Example: save results.json")
-                print("  Example: save my_papers.csv")
-                continue
-
-            filename = parts[1]
             try:
-                saved_path = save_results(results, filename)
+                saved_path = save_results(results)
                 print(f"Results saved to: {saved_path}")
-            except ValueError as e:
-                print(f"Error: {e}")
             except IOError as e:
                 print(f"Error writing file: {e}")
 
         elif cmd == "help":
             print("Available commands:")
-            print("  save <filename.json>  - Save results as JSON")
-            print("  save <filename.csv>   - Save results as CSV")
-            print("  quit                  - Exit the program")
+            print("  save  - Save results as a run (JSON + CSV) in outputs/")
+            print("  quit  - Exit the program")
 
         else:
             print(f"Unknown command: {cmd}")
@@ -454,15 +453,16 @@ Examples:
     print("=" * 60)
     print(f"  OpenAlex results: {results['openalex_count']}")
     print(f"  Google Scholar results: {results['scholar_count']}")
-    print(f"  Total unique: {results['total_unique']}")
-    print(f"  Returning top: {len(results['results'])}")
+    print(f"  Total unique candidates: {results['total_unique']}")
 
     print("\n" + "=" * 60)
-    print("TOP RESULTS")
+    print("RESULTS BY CLAIM")
     print("=" * 60)
 
-    for i, result in enumerate(results["results"], 1):
-        print(format_result(i, result))
+    for ci, claim_obj in enumerate(results["claims"], 1):
+        print(f"\nCLAIM {ci}: {claim_obj['claim']}")
+        for i, result in enumerate(claim_obj["results"], 1):
+            print(format_result(i, result))
 
     print("\n")
 
@@ -491,21 +491,27 @@ Examples:
         run_txt.append(f"scholar_count={results.get('scholar_count')}")
         run_txt.append(f"total_unique={results.get('total_unique')}")
         run_txt.append("")
-        run_txt.append("TOP RESULTS")
-        for i, r in enumerate(results.get("results", []), 1):
-            title = r.get("title", "")
-            score = r.get("score")
-            year = r.get("year")
-            cites = r.get("citations")
-            run_txt.append(f"[{i}] score={score} year={year} citations={cites} title={title}")
+        run_txt.append("RESULTS BY CLAIM")
+        for ci, claim_obj in enumerate(results.get("claims", []), 1):
+            run_txt.append(f"\nCLAIM {ci}: {claim_obj['claim']}")
+            for i, r in enumerate(claim_obj["results"], 1):
+                title = r.get("title", "")
+                score = r.get("score")
+                year = r.get("year")
+                cites = r.get("citations")
+                run_txt.append(f"  [{i}] score={score} year={year} citations={cites} title={title}")
         (out_dir / "run.txt").write_text("\n".join(run_txt) + "\n", encoding="utf-8")
+
+        # Write results.json and results.csv via save_results
+        _save_results_to_dir(results, out_dir)
 
         focus_ids = set()
         labels_by_id = {}
-        for r in results.get("results", []):
-            rid = r.get("raw", {}).get("id") if isinstance(r.get("raw"), dict) else r.get("id")
-            if isinstance(rid, str) and rid:
-                focus_ids.add(rid)
+        for claim_obj in results.get("claims", []):
+            for r in claim_obj["results"]:
+                rid = r.get("raw", {}).get("id") if isinstance(r.get("raw"), dict) else r.get("id")
+                if isinstance(rid, str) and rid:
+                    focus_ids.add(rid)
 
         candidates = results.get("candidates", [])
         for c in candidates:

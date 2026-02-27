@@ -185,7 +185,7 @@ class ResearchPipeline:
         Args:
             excerpt: Research paper excerpt from Introduction/Literature Review section
             llm_provider: LLM provider for query generation
-            top_k: Number of top results to return
+            top_k: Number of top results to return per claim
             openalex_per_page: Results per query for OpenAlex
             scholar_num: Results per query for Google Scholar
             search_openalex: Whether to search OpenAlex
@@ -195,20 +195,21 @@ class ResearchPipeline:
         Returns:
             Dictionary containing:
             - queries: Generated search queries (one per distinct claim)
-            - results: Top K ranked results
-            - openalex_count: Number of OpenAlex results
-            - scholar_count: Number of Google Scholar results
+            - claims: Per-claim ranked results [{claim, results}, ...]
+            - candidates: Union of all per-claim candidates (for citation graph)
+            - openalex_count: Total OpenAlex results across all claims
+            - scholar_count: Total Google Scholar results across all claims
         """
         # Generate queries
         print(f"Generating queries using {llm_provider}...")
         queries = self.generate_queries(excerpt, llm_provider, **(llm_kwargs or {}))
-        
+
         if not queries:
             raise ValueError(
                 "No queries generated. The LLM may have failed to parse the excerpt, "
                 "or the response format was unexpected. Try checking the excerpt format."
             )
-        
+
         print(f"Generated {len(queries)} queries")
         # Debug: show first few queries
         if len(queries) <= 5:
@@ -219,48 +220,55 @@ class ResearchPipeline:
             for i, q in enumerate(queries[:3], 1):
                 print(f"  {i}. {q[:80]}...")
 
-        all_results = []
+        claims = []
+        all_candidates = []
         openalex_count = 0
         scholar_count = 0
 
-        # Search OpenAlex
-        if search_openalex:
-            print("Searching OpenAlex...")
-            openalex_results = self.search_openalex(
-                queries, per_page=openalex_per_page, **search_kwargs
-            )
-            openalex_count = len(openalex_results)
-            all_results.extend(openalex_results)
-            print(f"Found {openalex_count} results from OpenAlex")
+        for qi, query in enumerate(queries, 1):
+            print(f"\n--- Claim {qi}/{len(queries)} ---")
+            query_results = []
 
-        # Search Google Scholar
-        if search_scholar:
-            print("Searching Google Scholar...")
-            try:
-                scholar_results = self.search_google_scholar(
-                    queries, num=scholar_num, **search_kwargs
+            # Search OpenAlex for this claim
+            if search_openalex:
+                oa_results = self.search_openalex(
+                    [query], per_page=openalex_per_page, **search_kwargs
                 )
-                scholar_count = len(scholar_results)
-                all_results.extend(scholar_results)
-                print(f"Found {scholar_count} results from Google Scholar")
-            except ValueError as e:
-                print(f"Skipping Google Scholar: {e}")
+                openalex_count += len(oa_results)
+                query_results.extend(oa_results)
+                print(f"  OpenAlex: {len(oa_results)} results")
 
-        # Deduplicate
-        print("Deduplicating results...")
-        unique_results = self._deduplicate_results(all_results)
-        print(f"Total unique results: {len(unique_results)}")
+            # Search Google Scholar for this claim
+            if search_scholar:
+                try:
+                    gs_results = self.search_google_scholar(
+                        [query], num=scholar_num, **search_kwargs
+                    )
+                    scholar_count += len(gs_results)
+                    query_results.extend(gs_results)
+                    print(f"  Google Scholar: {len(gs_results)} results")
+                except ValueError as e:
+                    print(f"  Skipping Google Scholar: {e}")
 
-        # Rank and return top K
-        print(f"Ranking and selecting top {top_k} results...")
-        top_results = rank_candidates(query_text=excerpt, candidates=unique_results, top_k=top_k)
+            # Deduplicate within this claim's pool
+            unique = self._deduplicate_results(query_results)
+            print(f"  Unique: {len(unique)}")
+
+            # Rank against this specific claim's text
+            top = rank_candidates(query_text=query, candidates=unique, top_k=top_k)
+            claims.append({"claim": query, "results": top})
+
+            all_candidates.extend(unique)
+
+        # Deduplicate the global candidates list (for citation graph)
+        all_candidates = self._deduplicate_results(all_candidates)
+        print(f"\nTotal unique candidates across all claims: {len(all_candidates)}")
 
         return {
             "queries": queries,
-            "candidates": unique_results,
-            "all_results": all_results,
-            "results": top_results,
+            "claims": claims,
+            "candidates": all_candidates,
             "openalex_count": openalex_count,
             "scholar_count": scholar_count,
-            "total_unique": len(unique_results),
+            "total_unique": len(all_candidates),
         }
