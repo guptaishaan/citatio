@@ -10,7 +10,7 @@ from .llm import (
     DeepSeekQueryGenerator,
 )
 from .search import OpenAlexClient, GoogleScholarClient, SemanticScholarClient
-from .ranking import rank_candidates
+from .ranking import rank_candidates, DEFAULT_SOURCE_WEIGHTS
 
 log = logging.getLogger(__name__)
 
@@ -233,6 +233,7 @@ class ResearchPipeline:
         search_openalex: bool = True,
         search_scholar: bool = True,
         search_s2: bool = True,
+        source_weights: Optional[dict[str, float]] = None,
         **search_kwargs,
     ) -> dict[str, Any]:
         """Run the full research discovery pipeline.
@@ -247,6 +248,7 @@ class ResearchPipeline:
             search_openalex: Whether to search OpenAlex
             search_scholar: Whether to search Google Scholar
             search_s2: Whether to search Semantic Scholar
+            source_weights: Per-source score multipliers (see DEFAULT_SOURCE_WEIGHTS)
             **search_kwargs: Additional search parameters
 
         Returns:
@@ -304,16 +306,19 @@ class ResearchPipeline:
                     )
                     scholar_count += len(gs_results)
                     query_results.extend(gs_results)
-                except ValueError as e:
-                    log.debug("Skipping Google Scholar: %s", e)
+                except (ValueError, RuntimeError) as e:
+                    log.warning("Skipping Google Scholar for claim %d: %s", qi, e)
 
             # Search Semantic Scholar for this claim
             if search_s2:
-                s2_results = self.search_semantic_scholar(
-                    [query], limit=s2_limit, **search_kwargs
-                )
-                s2_count += len(s2_results)
-                query_results.extend(s2_results)
+                try:
+                    s2_results = self.search_semantic_scholar(
+                        [query], limit=s2_limit, **search_kwargs
+                    )
+                    s2_count += len(s2_results)
+                    query_results.extend(s2_results)
+                except (ValueError, RuntimeError) as e:
+                    log.warning("Skipping Semantic Scholar for claim %d: %s", qi, e)
 
             # Deduplicate within this claim's pool
             unique = self._deduplicate_results(query_results)
@@ -324,7 +329,7 @@ class ResearchPipeline:
                       f"unique={len(unique)}")
 
             # Rank against this specific claim's text
-            top = rank_candidates(query_text=query, candidates=unique, top_k=top_k)
+            top = rank_candidates(query_text=query, candidates=unique, top_k=top_k, source_weights=source_weights)
             claims.append({"claim": query, "results": top})
 
             all_candidates.extend(unique)

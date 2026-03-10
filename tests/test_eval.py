@@ -17,6 +17,7 @@ from unittest.mock import patch
 
 from dotenv import load_dotenv
 
+load_dotenv(Path(__file__).resolve().parent.parent / "src" / ".env")
 load_dotenv()
 
 # ── 0. Pre-flight: check API keys before doing anything slow ────────────
@@ -81,8 +82,7 @@ def test_matching_utils():
 def test_metrics():
     """Sanity-check metric functions with trivial inputs."""
     from src.benchmark.evaluate import (
-        compute_recall_at_k,
-        compute_precision_at_k,
+        compute_hit_at_k,
         compute_reciprocal_rank,
     )
 
@@ -93,14 +93,18 @@ def test_metrics():
         {"doi": "https://doi.org/10.1/b"},  # match
     ]
 
-    assert compute_recall_at_k(results, gt, k=1) == 0.5  # found 1/2
-    assert compute_recall_at_k(results, gt, k=3) == 1.0  # found 2/2
-    assert compute_precision_at_k(results, gt, k=3) == 2 / 3
+    assert compute_hit_at_k(results, gt, k=1) == 1   # match at rank 1
+    assert compute_hit_at_k(results, gt, k=3) == 1
     assert compute_reciprocal_rank(results, gt) == 1.0  # first hit at rank 1
 
     # Edge cases
-    assert compute_recall_at_k([], gt, k=5) == 0.0
-    assert compute_recall_at_k(results, [], k=5) == 0.0
+    assert compute_hit_at_k([], gt, k=5) == 0
+    assert compute_hit_at_k(results, [], k=5) == 0
+
+    # No match in top-1 for second ref only
+    gt_b_only = [{"doi": "10.1/b"}]
+    assert compute_hit_at_k(results, gt_b_only, k=1) == 0  # b is at rank 3
+    assert compute_hit_at_k(results, gt_b_only, k=3) == 1
 
     print("  metrics ................. OK")
 
@@ -196,15 +200,15 @@ def test_live_eval(provider: str):
 
     print(f"\n  live eval ({provider}, all sources)")
     print(f"    papers=10  sentences={n_sent}  time={elapsed:.1f}s")
-    print(f"    R@5={overall['avg_recall@5']:.3f}  "
-          f"P@5={overall['avg_precision@5']:.3f}  "
-          f"MRR={overall['avg_mrr']:.3f}")
+    print(f"    MRR={overall['avg_mrr']:.3f}  "
+          f"Hit@5={overall['avg_hit@5']:.3f}  "
+          f"Hit@10={overall['avg_hit@10']:.3f}")
 
     # Basic sanity
     assert overall["num_papers"] == 10
     assert n_sent > 0, "no sentences evaluated"
     assert n_sent <= 20, f"expected ≤20 sentences, got {n_sent}"
-    assert 0.0 <= overall["avg_recall@5"] <= 1.0
+    assert 0.0 <= overall["avg_mrr"] <= 1.0
     assert elapsed < 600, f"took {elapsed:.0f}s — too slow"
 
     print("  live eval ............... OK")

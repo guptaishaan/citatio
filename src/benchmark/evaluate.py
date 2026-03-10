@@ -38,7 +38,7 @@ def normalize_title(title: str | None) -> str:
     return title
 
 
-def fuzzy_title_match(a: str, b: str, threshold: float = 0.85) -> bool:
+def fuzzy_title_match(a: str, b: str, threshold: float = 0.70) -> bool:
     """Check if two titles match using Jaccard similarity on word tokens."""
     tokens_a = set(normalize_title(a).split())
     tokens_b = set(normalize_title(b).split())
@@ -72,32 +72,14 @@ def result_matches_reference(result: dict, ref: dict) -> bool:
 
 # ─── Metric functions ───────────────────────────────────────────
 
-def compute_recall_at_k(results: list[dict], ground_truth: list[dict], k: int) -> float:
-    """Fraction of ground-truth refs found in the top-k results."""
-    if not ground_truth:
-        return 0.0
+def compute_hit_at_k(results: list[dict], ground_truth: list[dict], k: int) -> int:
+    """1 if any ground-truth ref appears in the top-k results, else 0."""
     top_k = results[:k]
-    found = 0
     for gt_ref in ground_truth:
         for result in top_k:
             if result_matches_reference(result, gt_ref):
-                found += 1
-                break
-    return found / len(ground_truth)
-
-
-def compute_precision_at_k(results: list[dict], ground_truth: list[dict], k: int) -> float:
-    """Fraction of top-k results that match a ground-truth ref."""
-    top_k = results[:k]
-    if not top_k:
-        return 0.0
-    matched = 0
-    for result in top_k:
-        for gt_ref in ground_truth:
-            if result_matches_reference(result, gt_ref):
-                matched += 1
-                break
-    return matched / len(top_k)
+                return 1
+    return 0
 
 
 def compute_reciprocal_rank(results: list[dict], ground_truth: list[dict]) -> float:
@@ -120,13 +102,17 @@ class BenchmarkEvaluator:
         top_k: int = 10,
         search_openalex: bool = True,
         search_scholar: bool = True,
-        fuzzy_threshold: float = 0.85,
+        search_s2: bool = True,
+        source_weights: dict[str, float] | None = None,
+        fuzzy_threshold: float = 0.70,
         llm_kwargs: dict | None = None,
     ):
         self.llm_provider = llm_provider
         self.top_k = top_k
         self.search_openalex = search_openalex
         self.search_scholar = search_scholar
+        self.search_s2 = search_s2
+        self.source_weights = source_weights
         self.fuzzy_threshold = fuzzy_threshold
         self.llm_kwargs = llm_kwargs or {}
         self.pipeline = ResearchPipeline(verbose=False)
@@ -141,6 +127,8 @@ class BenchmarkEvaluator:
                 top_k=self.top_k,
                 search_openalex=self.search_openalex,
                 search_scholar=self.search_scholar,
+                search_s2=self.search_s2,
+                source_weights=self.source_weights,
             )
         except Exception as e:
             print(f"    [error] {e}")
@@ -220,7 +208,7 @@ class BenchmarkEvaluator:
 
         print(f"Evaluating {len(papers)} papers | provider={self.llm_provider} "
               f"top_k={self.top_k} | OpenAlex={self.search_openalex} "
-              f"Scholar={self.search_scholar}")
+              f"Scholar={self.search_scholar} S2={self.search_s2}")
         if max_sentences_per_paper:
             print(f"Sampling up to {max_sentences_per_paper} sentences per paper "
                   f"(seed={seed})")
@@ -228,7 +216,6 @@ class BenchmarkEvaluator:
 
         rng = random.Random(seed) if seed is not None else random.Random()
 
-        k_values = [1, 3, 5, 10]
         all_sentence_metrics = []
         field_metrics = defaultdict(list)
         paper_summaries = []
@@ -267,23 +254,18 @@ class BenchmarkEvaluator:
 
                 # Compute metrics
                 sent_metrics = {"sentence_index": sentence["sentence_index"]}
-                for k in k_values:
-                    sent_metrics[f"recall@{k}"] = compute_recall_at_k(
-                        results, gt_refs, k
-                    )
-                    sent_metrics[f"precision@{k}"] = compute_precision_at_k(
-                        results, gt_refs, k
-                    )
                 sent_metrics["mrr"] = compute_reciprocal_rank(results, gt_refs)
+                sent_metrics["hit@5"] = compute_hit_at_k(results, gt_refs, 5)
+                sent_metrics["hit@10"] = compute_hit_at_k(results, gt_refs, 10)
                 sent_metrics["num_gt_refs"] = len(gt_refs)
                 sent_metrics["num_results"] = len(results)
 
-                r5 = sent_metrics["recall@5"]
-                p5 = sent_metrics["precision@5"]
                 mrr = sent_metrics["mrr"]
+                h5 = sent_metrics["hit@5"]
+                h10 = sent_metrics["hit@10"]
                 print(f"    s{sent_idx+1}: {len(results)} results, "
                       f"{len(gt_refs)} GT | "
-                      f"R@5={r5:.2f} P@5={p5:.2f} MRR={mrr:.2f}")
+                      f"MRR={mrr:.2f} Hit@5={h5} Hit@10={h10}")
 
                 paper_sentence_metrics.append(sent_metrics)
                 all_sentence_metrics.append(sent_metrics)
@@ -296,47 +278,41 @@ class BenchmarkEvaluator:
                     "title": paper["title"],
                     "field": field,
                     "num_sentences": len(paper_sentence_metrics),
+                    "avg_mrr": _mean(
+                        [m["mrr"] for m in paper_sentence_metrics]
+                    ),
+                    "avg_hit@5": _mean(
+                        [m["hit@5"] for m in paper_sentence_metrics]
+                    ),
+                    "avg_hit@10": _mean(
+                        [m["hit@10"] for m in paper_sentence_metrics]
+                    ),
                 }
-                for k in k_values:
-                    paper_summary[f"avg_recall@{k}"] = _mean(
-                        [m[f"recall@{k}"] for m in paper_sentence_metrics]
-                    )
-                    paper_summary[f"avg_precision@{k}"] = _mean(
-                        [m[f"precision@{k}"] for m in paper_sentence_metrics]
-                    )
-                paper_summary["avg_mrr"] = _mean(
-                    [m["mrr"] for m in paper_sentence_metrics]
-                )
                 paper_summaries.append(paper_summary)
-                print(f"  => paper avg: R@5={paper_summary['avg_recall@5']:.3f} "
-                      f"MRR={paper_summary['avg_mrr']:.3f}")
+                print(f"  => paper avg: MRR={paper_summary['avg_mrr']:.3f} "
+                      f"Hit@5={paper_summary['avg_hit@5']:.3f} "
+                      f"Hit@10={paper_summary['avg_hit@10']:.3f}")
 
         elapsed = time.time() - eval_start
 
         # Overall aggregation
-        overall = {"num_papers": len(papers), "num_sentences": len(all_sentence_metrics)}
-        for k in k_values:
-            overall[f"avg_recall@{k}"] = _mean(
-                [m[f"recall@{k}"] for m in all_sentence_metrics]
-            )
-            overall[f"avg_precision@{k}"] = _mean(
-                [m[f"precision@{k}"] for m in all_sentence_metrics]
-            )
-        overall["avg_mrr"] = _mean([m["mrr"] for m in all_sentence_metrics])
+        overall = {
+            "num_papers": len(papers),
+            "num_sentences": len(all_sentence_metrics),
+            "avg_mrr": _mean([m["mrr"] for m in all_sentence_metrics]),
+            "avg_hit@5": _mean([m["hit@5"] for m in all_sentence_metrics]),
+            "avg_hit@10": _mean([m["hit@10"] for m in all_sentence_metrics]),
+        }
 
         # By-field aggregation
         by_field = {}
         for field_name, metrics_list in field_metrics.items():
-            field_summary = {"num_sentences": len(metrics_list)}
-            for k in k_values:
-                field_summary[f"avg_recall@{k}"] = _mean(
-                    [m[f"recall@{k}"] for m in metrics_list]
-                )
-                field_summary[f"avg_precision@{k}"] = _mean(
-                    [m[f"precision@{k}"] for m in metrics_list]
-                )
-            field_summary["avg_mrr"] = _mean([m["mrr"] for m in metrics_list])
-            by_field[field_name] = field_summary
+            by_field[field_name] = {
+                "num_sentences": len(metrics_list),
+                "avg_mrr": _mean([m["mrr"] for m in metrics_list]),
+                "avg_hit@5": _mean([m["hit@5"] for m in metrics_list]),
+                "avg_hit@10": _mean([m["hit@10"] for m in metrics_list]),
+            }
 
         result = {
             "overall": overall,
@@ -349,19 +325,17 @@ class BenchmarkEvaluator:
         print(f"RESULTS — {overall['num_papers']} papers, "
               f"{overall['num_sentences']} sentences, {elapsed:.0f}s")
         print(f"{'='*60}")
-        for k in k_values:
-            print(
-                f"  Recall@{k}: {overall[f'avg_recall@{k}']:.3f}  "
-                f"Precision@{k}: {overall[f'avg_precision@{k}']:.3f}"
-            )
-        print(f"  MRR: {overall['avg_mrr']:.3f}")
+        print(f"  MRR:    {overall['avg_mrr']:.3f}")
+        print(f"  Hit@5:  {overall['avg_hit@5']:.3f}")
+        print(f"  Hit@10: {overall['avg_hit@10']:.3f}")
 
         if by_field:
             print(f"\nBy field:")
             for fname, fsummary in sorted(by_field.items()):
                 print(
-                    f"  {fname}: R@5={fsummary['avg_recall@5']:.3f} "
-                    f"MRR={fsummary['avg_mrr']:.3f} "
+                    f"  {fname}: MRR={fsummary['avg_mrr']:.3f} "
+                    f"Hit@5={fsummary['avg_hit@5']:.3f} "
+                    f"Hit@10={fsummary['avg_hit@10']:.3f} "
                     f"(n={fsummary['num_sentences']})"
                 )
 
@@ -449,30 +423,39 @@ def main():
     parser.add_argument(
         "--scholar-only",
         action="store_true",
-        help="Only search Google Scholar (skip OpenAlex)",
+        help="Only search Google Scholar (skip OpenAlex and S2)",
+    )
+    parser.add_argument(
+        "--s2-only",
+        action="store_true",
+        help="Only search Semantic Scholar (skip OpenAlex and Google Scholar)",
     )
     parser.add_argument(
         "--fuzzy-threshold",
         type=float,
-        default=0.85,
-        help="Jaccard similarity threshold for fuzzy title matching (default: 0.85)",
+        default=0.70,
+        help="Jaccard similarity threshold for fuzzy title matching (default: 0.70)",
     )
 
     args = parser.parse_args()
+    env_path = Path(__file__).resolve().parent.parent / ".env"
+    load_dotenv(env_path)
     load_dotenv()
 
     llm_kwargs = {}
     if args.model:
         llm_kwargs["model"] = args.model
 
-    search_openalex = not args.scholar_only
-    search_scholar = not args.openalex_only
+    search_openalex = not args.scholar_only and not args.s2_only
+    search_scholar = not args.openalex_only and not args.s2_only
+    search_s2 = not args.openalex_only and not args.scholar_only
 
     evaluator = BenchmarkEvaluator(
         llm_provider=args.provider,
         top_k=args.top_k,
         search_openalex=search_openalex,
         search_scholar=search_scholar,
+        search_s2=search_s2,
         fuzzy_threshold=args.fuzzy_threshold,
         llm_kwargs=llm_kwargs,
     )

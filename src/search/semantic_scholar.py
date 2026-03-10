@@ -95,6 +95,9 @@ class SemanticScholarClient:
                     continue
                 raise RuntimeError(f"Semantic Scholar search failed: {e}")
 
+        # All retries exhausted (e.g. repeated 429s)
+        return []
+
     def _normalize_result(self, paper: dict[str, Any]) -> dict[str, Any]:
         """Normalize Semantic Scholar paper to unified format.
 

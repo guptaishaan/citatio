@@ -310,6 +310,27 @@ Examples:
     )
 
     parser.add_argument(
+        "--source-weight-openalex",
+        type=float,
+        default=0.4,
+        help="Score multiplier for OpenAlex results (default: 0.4)",
+    )
+
+    parser.add_argument(
+        "--source-weight-scholar",
+        type=float,
+        default=1.0,
+        help="Score multiplier for Google Scholar results (default: 1.0)",
+    )
+
+    parser.add_argument(
+        "--source-weight-s2",
+        type=float,
+        default=1.0,
+        help="Score multiplier for Semantic Scholar results (default: 1.0)",
+    )
+
+    parser.add_argument(
         "--excerpt",
         "-e",
         dest="excerpt",
@@ -355,8 +376,10 @@ Examples:
 
     args = parser.parse_args()
 
-    # Load environment variables
-    load_dotenv()
+    # Load environment variables — check src/.env alongside the default .env
+    env_path = Path(__file__).resolve().parent / "src" / ".env"
+    load_dotenv(env_path)
+    load_dotenv()  # also load project-root .env if it exists (overrides)
 
     # Get excerpt from various sources
     excerpt = None
@@ -459,6 +482,12 @@ Examples:
     search_scholar = not args.openalex_only and not args.s2_only
     search_s2 = not args.openalex_only and not args.scholar_only
 
+    source_weights = {
+        "openalex": args.source_weight_openalex,
+        "google_scholar": args.source_weight_scholar,
+        "semantic_scholar": args.source_weight_s2,
+    }
+
     try:
         # Run pipeline
         results = pipeline.run(
@@ -472,6 +501,7 @@ Examples:
             search_openalex=search_openalex,
             search_scholar=search_scholar,
             search_s2=search_s2,
+            source_weights=source_weights,
         )
     except Exception as e:
         print(f"\nError: {e}", file=sys.stderr)

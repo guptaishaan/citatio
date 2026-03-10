@@ -88,6 +88,9 @@ class GoogleScholarClient:
                 for result in data.get("organic_results", [])
             ]
 
+        # All retries exhausted (e.g. repeated 429s)
+        return []
+
     def _normalize_result(self, result: dict[str, Any]) -> dict[str, Any]:
         """Normalize Google Scholar result to unified format.
 

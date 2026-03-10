@@ -5,11 +5,19 @@ import re
 from typing import Any, Optional
 
 
+DEFAULT_SOURCE_WEIGHTS: dict[str, float] = {
+    "openalex": 0.4,
+    "semantic_scholar": 1.0,
+    "google_scholar": 1.0,
+}
+
+
 def rank_candidates(
     query_text: str,
     candidates: list[dict],
     target_year: Optional[int] = None,
     top_k: int = 20,
+    source_weights: Optional[dict[str, float]] = None,
 ) -> list[dict]:
     """Deduplicate candidates and rank them using token overlap with the query, a weak citation signal, and a small type bonus.
 
@@ -18,10 +26,16 @@ def rank_candidates(
     Candidates can optionally be filtered by publication_year (dropping those after target_year). Missing fields never cause errors.
     Returned candidates are sorted by descending score and each returned item includes a numeric "score" field.
     If all computed scores are zero, the original OpenAlex order (after deduplication and filtering) is preserved.
+
+    source_weights: Optional mapping of source name to a multiplier applied to
+        the base score (e.g. {"openalex": 0.4, "semantic_scholar": 1.0,
+        "google_scholar": 1.0}).  Defaults to DEFAULT_SOURCE_WEIGHTS.
     """
 
     if top_k <= 0:
         return []
+
+    sw = {**DEFAULT_SOURCE_WEIGHTS, **(source_weights or {})}
 
     deduped = _deduplicate_candidates(candidates)
     filtered = _filter_by_year(deduped, target_year)
@@ -35,7 +49,10 @@ def rank_candidates(
         r = _relevance_score(query_tokens, cand)
         i = _citation_score(cand, max_citation_log)
         t = _type_bonus(cand)
-        score = 0.75 * r + 0.20 * i + 0.05 * t
+        base = 0.75 * r + 0.20 * i + 0.05 * t
+        source = cand.get("source", "")
+        weight = sw.get(source, 1.0)
+        score = base * weight
         scored.append((idx, cand, float(score)))
 
     if not scored:
