@@ -1,6 +1,7 @@
 """Semantic Scholar API client for academic paper search."""
 
 import os
+import time
 from typing import Any, Optional
 
 import requests
@@ -13,6 +14,11 @@ class SemanticScholarClient:
 
     FIELDS = "title,abstract,authors,year,citationCount,externalIds,url,publicationTypes"
 
+    MAX_RETRIES = 3
+    # S2 limits: 1 req/s without key, 10 req/s with key
+    MIN_REQUEST_INTERVAL_NO_KEY = 1.1
+    MIN_REQUEST_INTERVAL_KEY = 0.15
+
     def __init__(self, api_key: Optional[str] = None):
         """Initialize Semantic Scholar client.
 
@@ -23,6 +29,18 @@ class SemanticScholarClient:
         self.session = requests.Session()
         if self.api_key:
             self.session.headers["x-api-key"] = self.api_key
+        self._min_interval = (
+            self.MIN_REQUEST_INTERVAL_KEY if self.api_key
+            else self.MIN_REQUEST_INTERVAL_NO_KEY
+        )
+        self._last_request = 0.0
+
+    def _rate_limit(self):
+        """Enforce minimum interval between requests."""
+        elapsed = time.time() - self._last_request
+        if elapsed < self._min_interval:
+            time.sleep(self._min_interval - elapsed)
+        self._last_request = time.time()
 
     def search(
         self,
@@ -52,22 +70,30 @@ class SemanticScholarClient:
         if year:
             params["year"] = year
 
-        try:
-            response = self.session.get(
-                f"{self.BASE_URL}/paper/search",
-                params=params,
-                timeout=30,
-            )
-            response.raise_for_status()
-        except requests.exceptions.RequestException as e:
-            raise RuntimeError(f"Semantic Scholar search failed: {e}")
-
-        data = response.json()
-        return [
-            self._normalize_result(paper)
-            for paper in data.get("data", [])
-            if paper is not None
-        ]
+        for attempt in range(self.MAX_RETRIES):
+            self._rate_limit()
+            try:
+                response = self.session.get(
+                    f"{self.BASE_URL}/paper/search",
+                    params=params,
+                    timeout=30,
+                )
+                if response.status_code == 429:
+                    wait = min(2 ** attempt * 2, 30)
+                    time.sleep(wait)
+                    continue
+                response.raise_for_status()
+                data = response.json()
+                return [
+                    self._normalize_result(paper)
+                    for paper in data.get("data", [])
+                    if paper is not None
+                ]
+            except requests.exceptions.RequestException as e:
+                if attempt < self.MAX_RETRIES - 1:
+                    time.sleep(2 ** attempt)
+                    continue
+                raise RuntimeError(f"Semantic Scholar search failed: {e}")
 
     def _normalize_result(self, paper: dict[str, Any]) -> dict[str, Any]:
         """Normalize Semantic Scholar paper to unified format.

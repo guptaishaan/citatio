@@ -1,5 +1,6 @@
 """Main pipeline orchestrator for research paper discovery."""
 
+import logging
 from typing import Any, Optional
 
 from .llm import (
@@ -11,6 +12,8 @@ from .llm import (
 from .search import OpenAlexClient, GoogleScholarClient, SemanticScholarClient
 from .ranking import rank_candidates
 
+log = logging.getLogger(__name__)
+
 
 class ResearchPipeline:
     """Orchestrates the research paper discovery pipeline."""
@@ -21,11 +24,17 @@ class ResearchPipeline:
         "deepseek": DeepSeekQueryGenerator,
     }
 
-    def __init__(self):
-        """Initialize pipeline with search clients."""
+    def __init__(self, verbose: bool = True):
+        """Initialize pipeline with search clients.
+
+        Args:
+            verbose: If True, print detailed progress to stdout (for interactive use).
+                     If False, only log at DEBUG level (for batch/eval use).
+        """
         self._openalex = None
         self._google_scholar = None
         self._semantic_scholar = None
+        self.verbose = verbose
 
     @property
     def openalex(self) -> OpenAlexClient:
@@ -109,7 +118,7 @@ class ResearchPipeline:
                         seen_ids.add(work_id)
                         all_results.append(result)
             except Exception as e:
-                print(f"Warning: OpenAlex search failed for query '{query}': {e}")
+                log.warning("OpenAlex search failed for query '%s': %s", query, e)
 
         return all_results
 
@@ -146,7 +155,7 @@ class ResearchPipeline:
                         seen_urls.add(url)
                         all_results.append(result)
             except Exception as e:
-                print(f"Warning: Google Scholar search failed for query '{query}': {e}")
+                log.warning("Google Scholar search failed for query '%s': %s", query, e)
 
         return all_results
 
@@ -182,7 +191,7 @@ class ResearchPipeline:
                         seen_ids.add(paper_id)
                         all_results.append(result)
             except Exception as e:
-                print(f"Warning: Semantic Scholar search failed for query '{query}': {e}")
+                log.warning("Semantic Scholar search failed for query '%s': %s", query, e)
 
         return all_results
 
@@ -250,7 +259,8 @@ class ResearchPipeline:
             - s2_count: Total Semantic Scholar results across all claims
         """
         # Generate queries
-        print(f"Generating queries using {llm_provider}...")
+        if self.verbose:
+            print(f"Generating queries using {llm_provider}...")
         queries = self.generate_queries(excerpt, llm_provider, **(llm_kwargs or {}))
 
         if not queries:
@@ -259,15 +269,14 @@ class ResearchPipeline:
                 "or the response format was unexpected. Try checking the excerpt format."
             )
 
-        print(f"Generated {len(queries)} queries")
-        # Debug: show first few queries
-        if len(queries) <= 5:
-            for i, q in enumerate(queries, 1):
-                print(f"  {i}. {q[:80]}...")
-        else:
-            print("  First 3 queries:")
-            for i, q in enumerate(queries[:3], 1):
-                print(f"  {i}. {q[:80]}...")
+        if self.verbose:
+            print(f"Generated {len(queries)} queries")
+            shown = queries if len(queries) <= 5 else queries[:3]
+            for i, q in enumerate(shown, 1):
+                print(f"  {i}. {q[:80]}")
+            if len(queries) > 5:
+                print(f"  ... and {len(queries) - 3} more")
+        log.debug("Generated %d queries", len(queries))
 
         claims = []
         all_candidates = []
@@ -276,7 +285,7 @@ class ResearchPipeline:
         s2_count = 0
 
         for qi, query in enumerate(queries, 1):
-            print(f"\n--- Claim {qi}/{len(queries)} ---")
+            log.debug("Claim %d/%d: %s", qi, len(queries), query[:80])
             query_results = []
 
             # Search OpenAlex for this claim
@@ -286,7 +295,6 @@ class ResearchPipeline:
                 )
                 openalex_count += len(oa_results)
                 query_results.extend(oa_results)
-                print(f"  OpenAlex: {len(oa_results)} results")
 
             # Search Google Scholar for this claim
             if search_scholar:
@@ -296,9 +304,8 @@ class ResearchPipeline:
                     )
                     scholar_count += len(gs_results)
                     query_results.extend(gs_results)
-                    print(f"  Google Scholar: {len(gs_results)} results")
                 except ValueError as e:
-                    print(f"  Skipping Google Scholar: {e}")
+                    log.debug("Skipping Google Scholar: %s", e)
 
             # Search Semantic Scholar for this claim
             if search_s2:
@@ -307,11 +314,14 @@ class ResearchPipeline:
                 )
                 s2_count += len(s2_results)
                 query_results.extend(s2_results)
-                print(f"  Semantic Scholar: {len(s2_results)} results")
 
             # Deduplicate within this claim's pool
             unique = self._deduplicate_results(query_results)
-            print(f"  Unique: {len(unique)}")
+
+            if self.verbose:
+                print(f"  Claim {qi}/{len(queries)}: "
+                      f"OA={openalex_count} GS={scholar_count} S2={s2_count} "
+                      f"unique={len(unique)}")
 
             # Rank against this specific claim's text
             top = rank_candidates(query_text=query, candidates=unique, top_k=top_k)
@@ -321,7 +331,8 @@ class ResearchPipeline:
 
         # Deduplicate the global candidates list (for citation graph)
         all_candidates = self._deduplicate_results(all_candidates)
-        print(f"\nTotal unique candidates across all claims: {len(all_candidates)}")
+        if self.verbose:
+            print(f"Total unique candidates: {len(all_candidates)}")
 
         return {
             "queries": queries,

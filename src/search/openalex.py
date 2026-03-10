@@ -1,6 +1,7 @@
 """OpenAlex API client for academic paper search."""
 
 import os
+import time
 from typing import Any, Optional
 
 import requests
@@ -10,6 +11,9 @@ class OpenAlexClient:
     """Client for OpenAlex API."""
 
     BASE_URL = "https://api.openalex.org"
+    MAX_RETRIES = 3
+    # OpenAlex polite pool: 10 req/s; without email/key: ~5 req/s
+    MIN_REQUEST_INTERVAL = 0.15
 
     def __init__(self, api_key: Optional[str] = None, email: Optional[str] = None):
         """Initialize OpenAlex client.
@@ -23,6 +27,14 @@ class OpenAlexClient:
         self.session = requests.Session()
         if self.email:
             self.session.headers["User-Agent"] = f"mailto:{self.email}"
+        self._last_request = 0.0
+
+    def _rate_limit(self):
+        """Enforce minimum interval between requests."""
+        elapsed = time.time() - self._last_request
+        if elapsed < self.MIN_REQUEST_INTERVAL:
+            time.sleep(self.MIN_REQUEST_INTERVAL - elapsed)
+        self._last_request = time.time()
 
     def search_works(
         self,
@@ -63,18 +75,26 @@ class OpenAlexClient:
         if sort:
             params["sort"] = sort
 
-        try:
-            response = self.session.get(
-                f"{self.BASE_URL}/works",
-                params=params,
-                timeout=30,
-            )
-            response.raise_for_status()
-        except requests.exceptions.RequestException as e:
-            raise RuntimeError(f"OpenAlex search failed: {e}")
-
-        data = response.json()
-        return [self._normalize_work(work) for work in data.get("results", [])]
+        for attempt in range(self.MAX_RETRIES):
+            self._rate_limit()
+            try:
+                response = self.session.get(
+                    f"{self.BASE_URL}/works",
+                    params=params,
+                    timeout=30,
+                )
+                if response.status_code == 429:
+                    wait = min(2 ** attempt * 2, 30)
+                    time.sleep(wait)
+                    continue
+                response.raise_for_status()
+                data = response.json()
+                return [self._normalize_work(work) for work in data.get("results", [])]
+            except requests.exceptions.RequestException as e:
+                if attempt < self.MAX_RETRIES - 1:
+                    time.sleep(2 ** attempt)
+                    continue
+                raise RuntimeError(f"OpenAlex search failed: {e}")
 
     def _normalize_work(self, work: dict[str, Any]) -> dict[str, Any]:
         """Normalize OpenAlex work to unified format.

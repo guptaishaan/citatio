@@ -1,6 +1,7 @@
 """Google Scholar search via SerpAPI."""
 
 import os
+import time
 from typing import Any, Optional
 
 import requests
@@ -10,6 +11,8 @@ class GoogleScholarClient:
     """Client for Google Scholar search via SerpAPI."""
 
     BASE_URL = "https://serpapi.com/search"
+    MAX_RETRIES = 3
+    MIN_REQUEST_INTERVAL = 1.0  # SerpAPI can be aggressive about rate limits
 
     def __init__(self, api_key: Optional[str] = None):
         """Initialize Google Scholar client.
@@ -22,6 +25,14 @@ class GoogleScholarClient:
             raise ValueError(
                 "SerpAPI key required. Set SERPAPI_API_KEY environment variable."
             )
+        self._last_request = 0.0
+
+    def _rate_limit(self):
+        """Enforce minimum interval between requests."""
+        elapsed = time.time() - self._last_request
+        if elapsed < self.MIN_REQUEST_INTERVAL:
+            time.sleep(self.MIN_REQUEST_INTERVAL - elapsed)
+        self._last_request = time.time()
 
     def search(
         self,
@@ -52,21 +63,30 @@ class GoogleScholarClient:
         if as_ylo:
             params["as_ylo"] = as_ylo
 
-        try:
-            response = requests.get(self.BASE_URL, params=params, timeout=30)
-            response.raise_for_status()
-        except requests.exceptions.RequestException as e:
-            raise RuntimeError(f"Google Scholar search failed: {e}")
+        for attempt in range(self.MAX_RETRIES):
+            self._rate_limit()
+            try:
+                response = requests.get(self.BASE_URL, params=params, timeout=30)
+                if response.status_code == 429:
+                    wait = min(2 ** attempt * 2, 30)
+                    time.sleep(wait)
+                    continue
+                response.raise_for_status()
+            except requests.exceptions.RequestException as e:
+                if attempt < self.MAX_RETRIES - 1:
+                    time.sleep(2 ** attempt)
+                    continue
+                raise RuntimeError(f"Google Scholar search failed: {e}")
 
-        data = response.json()
+            data = response.json()
 
-        if "error" in data:
-            raise RuntimeError(f"SerpAPI error: {data['error']}")
+            if "error" in data:
+                raise RuntimeError(f"SerpAPI error: {data['error']}")
 
-        return [
-            self._normalize_result(result)
-            for result in data.get("organic_results", [])
-        ]
+            return [
+                self._normalize_result(result)
+                for result in data.get("organic_results", [])
+            ]
 
     def _normalize_result(self, result: dict[str, Any]) -> dict[str, Any]:
         """Normalize Google Scholar result to unified format.

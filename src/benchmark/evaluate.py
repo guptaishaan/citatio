@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import random
 import re
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -127,7 +129,7 @@ class BenchmarkEvaluator:
         self.search_scholar = search_scholar
         self.fuzzy_threshold = fuzzy_threshold
         self.llm_kwargs = llm_kwargs or {}
-        self.pipeline = ResearchPipeline()
+        self.pipeline = ResearchPipeline(verbose=False)
 
     def _collect_results_for_sentence(self, sentence_text: str) -> list[dict]:
         """Run the pipeline on a sentence and collect deduplicated results."""
@@ -141,7 +143,7 @@ class BenchmarkEvaluator:
                 search_scholar=self.search_scholar,
             )
         except Exception as e:
-            print(f"    Pipeline error: {e}")
+            print(f"    [error] {e}")
             return []
 
         # Collect all results across claims, deduplicate by DOI
@@ -174,7 +176,8 @@ class BenchmarkEvaluator:
         output_path: str | None = None,
         max_papers: int | None = None,
         max_papers_per_field: int | None = None,
-        max_sentences_per_paper: int | None = None,
+        max_sentences_per_paper: int | None = 5,
+        seed: int | None = 42,
     ) -> dict:
         """Evaluate the pipeline against the benchmark dataset.
 
@@ -183,7 +186,8 @@ class BenchmarkEvaluator:
             output_path: Optional path to write results JSON
             max_papers: Limit total number of papers to evaluate
             max_papers_per_field: Limit number of papers per field
-            max_sentences_per_paper: Limit sentences per paper
+            max_sentences_per_paper: Limit sentences per paper (default 5, None for all)
+            seed: Random seed for sentence sampling (None for no shuffling)
 
         Returns:
             Dictionary with overall, by-field, and per-paper metrics
@@ -214,34 +218,41 @@ class BenchmarkEvaluator:
         if max_papers:
             papers = papers[:max_papers]
 
-        print(f"Evaluating {len(papers)} papers")
-        print(f"Provider: {self.llm_provider}, top_k: {self.top_k}")
-        print(f"OpenAlex: {self.search_openalex}, Scholar: {self.search_scholar}")
+        print(f"Evaluating {len(papers)} papers | provider={self.llm_provider} "
+              f"top_k={self.top_k} | OpenAlex={self.search_openalex} "
+              f"Scholar={self.search_scholar}")
+        if max_sentences_per_paper:
+            print(f"Sampling up to {max_sentences_per_paper} sentences per paper "
+                  f"(seed={seed})")
         print()
+
+        rng = random.Random(seed) if seed is not None else random.Random()
 
         k_values = [1, 3, 5, 10]
         all_sentence_metrics = []
         field_metrics = defaultdict(list)
         paper_summaries = []
+        eval_start = time.time()
 
         for paper_idx, paper in enumerate(papers):
             pmcid = paper["pmcid"]
             field = paper.get("field", "unknown")
-            print(f"\n{'='*60}")
-            print(f"Paper {paper_idx+1}/{len(papers)}: {pmcid}")
-            print(f"Title: {paper['title'][:80]}...")
-            print(f"Field: {field}")
+            print(f"[{paper_idx+1}/{len(papers)}] {pmcid} ({field}) — "
+                  f"{paper['title'][:70]}")
 
-            # Filter to sentences with citations
+            # Filter to sentences with citations and valid ground-truth
             cited_sentences = [
                 s for s in paper["sentences"]
-                if len(s.get("cited_ref_ids", [])) > 0
+                if s.get("cited_ref_ids") and s.get("cited_references")
             ]
 
-            if max_sentences_per_paper:
-                cited_sentences = cited_sentences[:max_sentences_per_paper]
+            total_cited = len(cited_sentences)
 
-            print(f"Evaluating {len(cited_sentences)} cited sentences")
+            # Sample sentences randomly instead of taking the first N
+            if max_sentences_per_paper and len(cited_sentences) > max_sentences_per_paper:
+                cited_sentences = rng.sample(cited_sentences, max_sentences_per_paper)
+
+            print(f"  {len(cited_sentences)}/{total_cited} cited sentences selected")
 
             paper_sentence_metrics = []
 
@@ -252,12 +263,7 @@ class BenchmarkEvaluator:
                 if not gt_refs:
                     continue
 
-                print(f"\n  Sentence {sent_idx+1}/{len(cited_sentences)}:")
-                print(f"    Text: {text[:100]}...")
-                print(f"    Ground truth: {len(gt_refs)} references")
-
                 results = self._collect_results_for_sentence(text)
-                print(f"    Pipeline returned: {len(results)} results")
 
                 # Compute metrics
                 sent_metrics = {"sentence_index": sentence["sentence_index"]}
@@ -272,11 +278,12 @@ class BenchmarkEvaluator:
                 sent_metrics["num_gt_refs"] = len(gt_refs)
                 sent_metrics["num_results"] = len(results)
 
-                print(
-                    f"    recall@5={sent_metrics['recall@5']:.2f}, "
-                    f"precision@5={sent_metrics['precision@5']:.2f}, "
-                    f"MRR={sent_metrics['mrr']:.2f}"
-                )
+                r5 = sent_metrics["recall@5"]
+                p5 = sent_metrics["precision@5"]
+                mrr = sent_metrics["mrr"]
+                print(f"    s{sent_idx+1}: {len(results)} results, "
+                      f"{len(gt_refs)} GT | "
+                      f"R@5={r5:.2f} P@5={p5:.2f} MRR={mrr:.2f}")
 
                 paper_sentence_metrics.append(sent_metrics)
                 all_sentence_metrics.append(sent_metrics)
@@ -301,6 +308,10 @@ class BenchmarkEvaluator:
                     [m["mrr"] for m in paper_sentence_metrics]
                 )
                 paper_summaries.append(paper_summary)
+                print(f"  => paper avg: R@5={paper_summary['avg_recall@5']:.3f} "
+                      f"MRR={paper_summary['avg_mrr']:.3f}")
+
+        elapsed = time.time() - eval_start
 
         # Overall aggregation
         overall = {"num_papers": len(papers), "num_sentences": len(all_sentence_metrics)}
@@ -335,9 +346,9 @@ class BenchmarkEvaluator:
 
         # Print summary
         print(f"\n{'='*60}")
-        print("OVERALL RESULTS")
+        print(f"RESULTS — {overall['num_papers']} papers, "
+              f"{overall['num_sentences']} sentences, {elapsed:.0f}s")
         print(f"{'='*60}")
-        print(f"Papers: {overall['num_papers']}, Sentences: {overall['num_sentences']}")
         for k in k_values:
             print(
                 f"  Recall@{k}: {overall[f'avg_recall@{k}']:.3f}  "
@@ -346,10 +357,10 @@ class BenchmarkEvaluator:
         print(f"  MRR: {overall['avg_mrr']:.3f}")
 
         if by_field:
-            print(f"\nBY FIELD:")
+            print(f"\nBy field:")
             for fname, fsummary in sorted(by_field.items()):
                 print(
-                    f"  {fname}: recall@5={fsummary['avg_recall@5']:.3f}, "
+                    f"  {fname}: R@5={fsummary['avg_recall@5']:.3f} "
                     f"MRR={fsummary['avg_mrr']:.3f} "
                     f"(n={fsummary['num_sentences']})"
                 )
@@ -421,8 +432,14 @@ def main():
     parser.add_argument(
         "--max-sentences-per-paper",
         type=int,
-        default=None,
-        help="Maximum cited sentences to evaluate per paper",
+        default=5,
+        help="Maximum cited sentences to evaluate per paper (default: 5, 0 for all)",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Random seed for sentence sampling (default: 42)",
     )
     parser.add_argument(
         "--openalex-only",
@@ -469,7 +486,8 @@ def main():
         output_path=output_path,
         max_papers=args.max_papers,
         max_papers_per_field=args.max_papers_per_field,
-        max_sentences_per_paper=args.max_sentences_per_paper,
+        max_sentences_per_paper=args.max_sentences_per_paper or None,
+        seed=args.seed,
     )
 
 
