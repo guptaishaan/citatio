@@ -1,0 +1,594 @@
+{
+  "nodes": [
+    "https://openalex.org/W2156732093",
+    "https://openalex.org/W2019284478",
+    "https://openalex.org/W2127528125",
+    "https://openalex.org/W2068844669",
+    "https://openalex.org/W2020390665",
+    "https://openalex.org/W2159170056",
+    "https://openalex.org/W2072981395",
+    "https://openalex.org/W1558739730",
+    "https://openalex.org/W3040304437",
+    "https://openalex.org/W1965209356",
+    "https://openalex.org/W2016640656",
+    "https://openalex.org/W2566162644",
+    "https://openalex.org/W2909250929",
+    "https://openalex.org/W2952737831",
+    "https://openalex.org/W2008619731",
+    "https://openalex.org/W2789851457",
+    "https://openalex.org/W4307918787",
+    "https://openalex.org/W2051211717",
+    "https://openalex.org/W2901954177",
+    "https://openalex.org/W2172086791",
+    "https://openalex.org/W2111180056",
+    "https://openalex.org/W2322480672",
+    "https://openalex.org/W2127597920",
+    "https://openalex.org/W2035503922",
+    "https://openalex.org/W2073423327",
+    "https://openalex.org/W2098759916",
+    "https://openalex.org/W1946143552",
+    "https://openalex.org/W2788677853",
+    "https://openalex.org/W2999316743",
+    "https://openalex.org/W1995614275",
+    "https://openalex.org/W2141617117",
+    "https://openalex.org/W2072920950",
+    "https://openalex.org/W2063766145",
+    "https://openalex.org/W2092050903",
+    "https://openalex.org/W3004066841",
+    "https://openalex.org/W2105098922",
+    "https://openalex.org/W2127685126",
+    "https://openalex.org/W2734625957",
+    "https://openalex.org/W2051500083",
+    "https://openalex.org/W2109111259",
+    "https://openalex.org/W1815195908",
+    "https://openalex.org/W2155878556",
+    "https://openalex.org/W2142332008",
+    "https://openalex.org/W2611853687",
+    "https://openalex.org/W4391567139",
+    "https://openalex.org/W3184849007",
+    "https://openalex.org/W2911273410",
+    "https://openalex.org/W2004128153",
+    "https://openalex.org/W1967583377",
+    "https://openalex.org/W1977996590",
+    "https://openalex.org/W2047150475",
+    "https://openalex.org/W2005177955",
+    "https://openalex.org/W2410749329",
+    "https://openalex.org/W2103874266",
+    "https://openalex.org/W2954752507",
+    "https://openalex.org/W2890748634",
+    "https://openalex.org/W2020618561",
+    "https://openalex.org/W3159728495",
+    "https://openalex.org/W2153854559",
+    "https://openalex.org/W2168049232",
+    "https://openalex.org/W1959113564",
+    "https://openalex.org/W1978340625",
+    "https://openalex.org/W3196523492",
+    "https://openalex.org/W2039857491",
+    "https://openalex.org/W2141259704",
+    "https://openalex.org/W4225726077",
+    "https://openalex.org/W2921753397",
+    "https://openalex.org/W3045816435",
+    "https://openalex.org/W2900064250",
+    "https://openalex.org/W1529948115",
+    "https://openalex.org/W162646109",
+    "https://openalex.org/W3145006061",
+    "https://openalex.org/W2622660692"
+  ],
+  "edges": [
+    {
+      "source": "https://openalex.org/W2156732093",
+      "target": "https://openalex.org/W2159170056",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2156732093",
+      "target": "https://openalex.org/W1946143552",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2156732093",
+      "target": "https://openalex.org/W2063766145",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2156732093",
+      "target": "https://openalex.org/W2092050903",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2156732093",
+      "target": "https://openalex.org/W2047150475",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2156732093",
+      "target": "https://openalex.org/W2005177955",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2156732093",
+      "target": "https://openalex.org/W3196523492",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2068844669",
+      "target": "https://openalex.org/W2020390665",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2068844669",
+      "target": "https://openalex.org/W1946143552",
+      "weight": 0.5
+    },
+    {
+      "source": "https://openalex.org/W2020390665",
+      "target": "https://openalex.org/W1946143552",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W2159170056",
+      "target": "https://openalex.org/W2566162644",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2159170056",
+      "target": "https://openalex.org/W4307918787",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2159170056",
+      "target": "https://openalex.org/W2901954177",
+      "weight": 0.3
+    },
+    {
+      "source": "https://openalex.org/W2159170056",
+      "target": "https://openalex.org/W2063766145",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W2159170056",
+      "target": "https://openalex.org/W2092050903",
+      "weight": 0.4
+    },
+    {
+      "source": "https://openalex.org/W2159170056",
+      "target": "https://openalex.org/W2047150475",
+      "weight": 0.4
+    },
+    {
+      "source": "https://openalex.org/W2159170056",
+      "target": "https://openalex.org/W2005177955",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W2072981395",
+      "target": "https://openalex.org/W2016640656",
+      "weight": 0.3
+    },
+    {
+      "source": "https://openalex.org/W2072981395",
+      "target": "https://openalex.org/W2788677853",
+      "weight": 0.3
+    },
+    {
+      "source": "https://openalex.org/W2072981395",
+      "target": "https://openalex.org/W2954752507",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2072981395",
+      "target": "https://openalex.org/W2890748634",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2072981395",
+      "target": "https://openalex.org/W2921753397",
+      "weight": 0.3
+    },
+    {
+      "source": "https://openalex.org/W2072981395",
+      "target": "https://openalex.org/W2622660692",
+      "weight": 0.3
+    },
+    {
+      "source": "https://openalex.org/W3040304437",
+      "target": "https://openalex.org/W3145006061",
+      "weight": 0.5
+    },
+    {
+      "source": "https://openalex.org/W1965209356",
+      "target": "https://openalex.org/W2063766145",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W1965209356",
+      "target": "https://openalex.org/W2039857491",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W1965209356",
+      "target": "https://openalex.org/W2622660692",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2016640656",
+      "target": "https://openalex.org/W2788677853",
+      "weight": 0.6
+    },
+    {
+      "source": "https://openalex.org/W2016640656",
+      "target": "https://openalex.org/W2954752507",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2016640656",
+      "target": "https://openalex.org/W2921753397",
+      "weight": 0.6
+    },
+    {
+      "source": "https://openalex.org/W2789851457",
+      "target": "https://openalex.org/W2172086791",
+      "weight": 0.5
+    },
+    {
+      "source": "https://openalex.org/W4307918787",
+      "target": "https://openalex.org/W2901954177",
+      "weight": 0.8
+    },
+    {
+      "source": "https://openalex.org/W2172086791",
+      "target": "https://openalex.org/W2153854559",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W1946143552",
+      "target": "https://openalex.org/W2063766145",
+      "weight": 0.43333333333333335
+    },
+    {
+      "source": "https://openalex.org/W1946143552",
+      "target": "https://openalex.org/W2092050903",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W1946143552",
+      "target": "https://openalex.org/W3004066841",
+      "weight": 0.5
+    },
+    {
+      "source": "https://openalex.org/W1946143552",
+      "target": "https://openalex.org/W2047150475",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W1946143552",
+      "target": "https://openalex.org/W3196523492",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2788677853",
+      "target": "https://openalex.org/W2954752507",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2999316743",
+      "target": "https://openalex.org/W2611853687",
+      "weight": 0.6
+    },
+    {
+      "source": "https://openalex.org/W2999316743",
+      "target": "https://openalex.org/W3184849007",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2999316743",
+      "target": "https://openalex.org/W2954752507",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2063766145",
+      "target": "https://openalex.org/W2092050903",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W2063766145",
+      "target": "https://openalex.org/W2047150475",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W2063766145",
+      "target": "https://openalex.org/W3196523492",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2063766145",
+      "target": "https://openalex.org/W2039857491",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W2092050903",
+      "target": "https://openalex.org/W2047150475",
+      "weight": 0.4
+    },
+    {
+      "source": "https://openalex.org/W2092050903",
+      "target": "https://openalex.org/W2005177955",
+      "weight": 0.2
+    },
+    {
+      "source": "https://openalex.org/W2734625957",
+      "target": "https://openalex.org/W2051500083",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2611853687",
+      "target": "https://openalex.org/W3184849007",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2004128153",
+      "target": "https://openalex.org/W162646109",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2047150475",
+      "target": "https://openalex.org/W2005177955",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2410749329",
+      "target": "https://openalex.org/W2890748634",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2410749329",
+      "target": "https://openalex.org/W2622660692",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W2954752507",
+      "target": "https://openalex.org/W2921753397",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W1978340625",
+      "target": "https://openalex.org/W3196523492",
+      "weight": 1.0
+    },
+    {
+      "source": "https://openalex.org/W1978340625",
+      "target": "https://openalex.org/W2141259704",
+      "weight": 1.0
+    }
+  ],
+  "clusters": [
+    [
+      "https://openalex.org/W2156732093",
+      "https://openalex.org/W2159170056",
+      "https://openalex.org/W1946143552",
+      "https://openalex.org/W2063766145",
+      "https://openalex.org/W2092050903",
+      "https://openalex.org/W2047150475",
+      "https://openalex.org/W2005177955",
+      "https://openalex.org/W3196523492",
+      "https://openalex.org/W2566162644",
+      "https://openalex.org/W4307918787",
+      "https://openalex.org/W2901954177",
+      "https://openalex.org/W2068844669",
+      "https://openalex.org/W2020390665",
+      "https://openalex.org/W3004066841",
+      "https://openalex.org/W1965209356",
+      "https://openalex.org/W2039857491",
+      "https://openalex.org/W1978340625",
+      "https://openalex.org/W2622660692",
+      "https://openalex.org/W2141259704",
+      "https://openalex.org/W2072981395",
+      "https://openalex.org/W2410749329",
+      "https://openalex.org/W2016640656",
+      "https://openalex.org/W2788677853",
+      "https://openalex.org/W2954752507",
+      "https://openalex.org/W2890748634",
+      "https://openalex.org/W2921753397",
+      "https://openalex.org/W2999316743",
+      "https://openalex.org/W2611853687",
+      "https://openalex.org/W3184849007"
+    ],
+    [
+      "https://openalex.org/W2019284478"
+    ],
+    [
+      "https://openalex.org/W2127528125"
+    ],
+    [
+      "https://openalex.org/W1558739730"
+    ],
+    [
+      "https://openalex.org/W3040304437",
+      "https://openalex.org/W3145006061"
+    ],
+    [
+      "https://openalex.org/W2909250929"
+    ],
+    [
+      "https://openalex.org/W2952737831"
+    ],
+    [
+      "https://openalex.org/W2008619731"
+    ],
+    [
+      "https://openalex.org/W2789851457",
+      "https://openalex.org/W2172086791",
+      "https://openalex.org/W2153854559"
+    ],
+    [
+      "https://openalex.org/W2051211717"
+    ],
+    [
+      "https://openalex.org/W2111180056"
+    ],
+    [
+      "https://openalex.org/W2322480672"
+    ],
+    [
+      "https://openalex.org/W2127597920"
+    ],
+    [
+      "https://openalex.org/W2035503922"
+    ],
+    [
+      "https://openalex.org/W2073423327"
+    ],
+    [
+      "https://openalex.org/W2098759916"
+    ],
+    [
+      "https://openalex.org/W1995614275"
+    ],
+    [
+      "https://openalex.org/W2141617117"
+    ],
+    [
+      "https://openalex.org/W2072920950"
+    ],
+    [
+      "https://openalex.org/W2105098922"
+    ],
+    [
+      "https://openalex.org/W2127685126"
+    ],
+    [
+      "https://openalex.org/W2734625957",
+      "https://openalex.org/W2051500083"
+    ],
+    [
+      "https://openalex.org/W2109111259"
+    ],
+    [
+      "https://openalex.org/W1815195908"
+    ],
+    [
+      "https://openalex.org/W2155878556"
+    ],
+    [
+      "https://openalex.org/W2142332008"
+    ],
+    [
+      "https://openalex.org/W4391567139"
+    ],
+    [
+      "https://openalex.org/W2911273410"
+    ],
+    [
+      "https://openalex.org/W2004128153",
+      "https://openalex.org/W162646109"
+    ],
+    [
+      "https://openalex.org/W1967583377"
+    ],
+    [
+      "https://openalex.org/W1977996590"
+    ],
+    [
+      "https://openalex.org/W2103874266"
+    ],
+    [
+      "https://openalex.org/W2020618561"
+    ],
+    [
+      "https://openalex.org/W3159728495"
+    ],
+    [
+      "https://openalex.org/W2168049232"
+    ],
+    [
+      "https://openalex.org/W1959113564"
+    ],
+    [
+      "https://openalex.org/W4225726077"
+    ],
+    [
+      "https://openalex.org/W3045816435"
+    ],
+    [
+      "https://openalex.org/W2900064250"
+    ],
+    [
+      "https://openalex.org/W1529948115"
+    ]
+  ],
+  "centrality": {
+    "https://openalex.org/W2127685126": 0.0,
+    "https://openalex.org/W2098759916": 0.0,
+    "https://openalex.org/W2921753397": 1.9,
+    "https://openalex.org/W2999316743": 2.6,
+    "https://openalex.org/W2004128153": 1.0,
+    "https://openalex.org/W2019284478": 0.0,
+    "https://openalex.org/W2909250929": 0.0,
+    "https://openalex.org/W3184849007": 2.0,
+    "https://openalex.org/W2141259704": 1.0,
+    "https://openalex.org/W3145006061": 0.5,
+    "https://openalex.org/W2008619731": 0.0,
+    "https://openalex.org/W2073423327": 0.0,
+    "https://openalex.org/W2789851457": 0.5,
+    "https://openalex.org/W2156732093": 7.0,
+    "https://openalex.org/W3040304437": 0.5,
+    "https://openalex.org/W2127597920": 0.0,
+    "https://openalex.org/W2005177955": 2.4,
+    "https://openalex.org/W2035503922": 0.0,
+    "https://openalex.org/W3196523492": 4.0,
+    "https://openalex.org/W3004066841": 0.5,
+    "https://openalex.org/W2622660692": 2.3,
+    "https://openalex.org/W2051500083": 1.0,
+    "https://openalex.org/W1967583377": 0.0,
+    "https://openalex.org/W2142332008": 0.0,
+    "https://openalex.org/W1995614275": 0.0,
+    "https://openalex.org/W2901954177": 1.1,
+    "https://openalex.org/W2172086791": 1.5,
+    "https://openalex.org/W2016640656": 2.5,
+    "https://openalex.org/W2105098922": 0.0,
+    "https://openalex.org/W2911273410": 0.0,
+    "https://openalex.org/W2092050903": 2.4,
+    "https://openalex.org/W1558739730": 0.0,
+    "https://openalex.org/W2072920950": 0.0,
+    "https://openalex.org/W2072981395": 3.1999999999999997,
+    "https://openalex.org/W1978340625": 2.0,
+    "https://openalex.org/W2063766145": 4.233333333333334,
+    "https://openalex.org/W2611853687": 1.6,
+    "https://openalex.org/W2047150475": 3.1999999999999997,
+    "https://openalex.org/W4307918787": 1.8,
+    "https://openalex.org/W2141617117": 0.0,
+    "https://openalex.org/W2127528125": 0.0,
+    "https://openalex.org/W2952737831": 0.0,
+    "https://openalex.org/W2322480672": 0.0,
+    "https://openalex.org/W2788677853": 1.9,
+    "https://openalex.org/W2954752507": 5.0,
+    "https://openalex.org/W3159728495": 0.0,
+    "https://openalex.org/W162646109": 1.0,
+    "https://openalex.org/W2111180056": 0.0,
+    "https://openalex.org/W3045816435": 0.0,
+    "https://openalex.org/W1965209356": 3.0,
+    "https://openalex.org/W2039857491": 1.2,
+    "https://openalex.org/W2410749329": 2.0,
+    "https://openalex.org/W2103874266": 0.0,
+    "https://openalex.org/W2020390665": 1.2,
+    "https://openalex.org/W2734625957": 1.0,
+    "https://openalex.org/W1946143552": 4.033333333333333,
+    "https://openalex.org/W1529948115": 0.0,
+    "https://openalex.org/W2159170056": 4.5,
+    "https://openalex.org/W2068844669": 1.5,
+    "https://openalex.org/W2153854559": 1.0,
+    "https://openalex.org/W4391567139": 0.0,
+    "https://openalex.org/W2051211717": 0.0,
+    "https://openalex.org/W2155878556": 0.0,
+    "https://openalex.org/W1977996590": 0.0,
+    "https://openalex.org/W2109111259": 0.0,
+    "https://openalex.org/W2020618561": 0.0,
+    "https://openalex.org/W4225726077": 0.0,
+    "https://openalex.org/W1959113564": 0.0,
+    "https://openalex.org/W1815195908": 0.0,
+    "https://openalex.org/W2900064250": 0.0,
+    "https://openalex.org/W2890748634": 2.0,
+    "https://openalex.org/W2168049232": 0.0,
+    "https://openalex.org/W2566162644": 1.0
+  }
+}

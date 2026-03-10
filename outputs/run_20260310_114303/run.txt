@@ -1,0 +1,959 @@
+provider=deepseek
+model=
+top_k=3
+
+EXCERPT
+----------------------------------------
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+Proc.R.Soc. B(2010) 277, 679–688
+doi:10.1098/rspb.2009.1155
+Publishedonline 4 November2009
+Philopatry and migration of Pacific
+white sharks
+Salvador J. Jorgensen1,*, Carol A. Reeb1, Taylor K. Chapple2,
+Scot Anderson3, Christopher Perle1, Sean R. Van Sommeran4,
+Callaghan Fritz-Cope4, Adam C. Brown5, A. Peter Klimley2
+and Barbara A. Block1
+1Department of Biology, Stanford University, Pacific Grove, CA 93950, USA
+2Department of Wildlife, Fish and Conservation Biology, University of California, Davis, CA 95616, USA
+3Point Reyes National Seashore, P. O. Box 390, Inverness, California 94937, USA
+4Pelagic Shark Research Foundation, Santa Cruz Yacht Harbor, Santa Cruz, CA 95062, USA
+5PRBO Conservation Science, 3820 Cypress Drive #11, Petaluma, CA 94954, USA
+Advancesinelectronictaggingandgeneticresearcharemaking itpossibletodiscernpopulationstructure
+for pelagic marine predators once thought to be panmictic. However, reconciling migration patterns and
+gene flow to define the resolution of discrete population management units remains a major challenge,
+and a vital conservation priority for threatened species such as oceanic sharks. Many such species have
+been flagged for international protection, yet effective population assessments and management actions
+arehinderedbylackofknowledgeaboutthegeographicalextentandsizeofdistinctpopulations.Combin-
+ing satellite tagging, passive acoustic monitoring and genetics, we reveal how eastern Pacific white sharks
+(Carcharodon carcharias) adhere to a highly predictable migratory cycle. Individuals persistently return to
+the same network of coastal hotspots following distant oceanic migrations and comprise a population
+genetically distinct from previously identified phylogenetic clades. We hypothesize that this strong
+homingbehaviourhasmaintainedtheseparationofanortheasternPacificpopulationfollowingahistorical
+introduction from Australia/New Zealand migrants during the Late Pleistocene. Concordance between
+contemporary movement and genetic divergence based on mitochondrial DNA demonstrates a demo-
+graphically independent management unit not previously recognized. This population’s fidelity to
+discreteandpredictablelocationsoffersclearpopulationassessment,monitoringandmanagementoptions.
+Keywords: site fidelity; animal movement; habitat utilization; migration; gene flow; white shark
+1. INTRODUCTION Depletionoftopoceanicpredatorsisapressingglobal
+Themovementbehaviourofindividualorganismscanhave concern,particularlyamongsharksbecausetheyareslow
+profound implications for the ecology and dynamics of reproducers (Baum et al. 2003; Myers & Worm 2003;
+populations(Dingle&Holyoak2001).Theopenoceanis Dulvyetal.2008).Whitesharkshavebeenlistedforinter-
+anenvironmentwheremovementbehaviourisparticularly national protection under the Convention on
+relevantbecausetherearefewapparentbarriersobstructing International Trade in Endangered Species (CITES)
+activeswimmingspecies.Amonglargeoceanicsharkswith and the World Conservation Union (IUCN, Category
+long-distance movement capacity, broad dispersal and VU A1cdþ2cd) (Dulvy et al. 2008). Despite these pre-
+mixing can swamp population structure within or even cautionary listings, trade in white shark products,
+between ocean basins (Hoelzel et al. 2006; Castro et al. primarily fins, persists (Shivji et al. 2005). Information
+2007).However,manyanimalsrestricttheir movementto on population structure and distribution of oceanic
+areas much smaller than one might expect from observed sharks is critical for implementing effective management
+levelsofmobility. Sitefidelity,the return to,and reuse of, efforts and the absence of such data impedes protection
+a previously occupied location (Switzer 1993), has been at all scales (Palsboll et al. 2007). Combining electronic
+notedinanumberofoceanicandmigratorysharksinclud- tagging and genetic technologies to elucidate the move-
+ing white sharks (Carcharodon carcharias) (Klimley & ment and population structure of high-seas predators
+Nelson 1984; Domeier & Nasby-Lucas 2007; Weng et al. can accelerate our capacity to protect these important
+2008)andislikelytohaveimportantimpactsonthespatial components of oceanic ecosystems.
+dynamics of their populations. The causes and conse- White sharks have a circumglobal distribution with
+quences of individual movement behaviour in the open primary concentrations in South Africa (SA) (Pardini
+oceanremainpoorlyunderstood. et al. 2001; Bonfil et al. 2005), Australia/New Zealand
+(ANZ) (Pardini et al. 2001; Bruce et al. 2006) and the
+northeastern Pacific (NEP) (Boustany et al. 2002; Weng
+*Authorforcorrespondence(salvo@stanford.edu). et al. 2007; Domeier & Nasby-Lucas 2008). Precipitous
+declines in C. carcharias observations have been reported
+Electronicsupplementarymaterialisavailableathttp://dx.doi.org/10.
+1098/rspb.2009.1155orviahttp://rspb.royalsocietypublishing.org. in the north Atlantic (Baum et al. 2003) and in the
+Received2July2009
+Accepted5October2009 679 Thisjournalisq2009TheRoyalSociety
+
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+680 S. J. Jorgensen et al. White shark migrations
+Mediterranean (Compagno 1984; Cavanagh & Gibson archival datasets from recovered PAT tags. For each time
+2007). To date, two white shark clades have been ident- step(30s)thechangeindepth(m)wasusedtodetermined
+ified globally; mitochondrial DNA (mtDNA) analyses rateofverticalmovement(ms21).Todeterminethehorizon-
+indicate SA and ANZ form genetically distinct popu- tal area used by males in the Cafe´ during high intensity
+lations (Pardini et al. 2001). Tagging and genetics diving, the area of an ellipse described by the longitudinal
+studies have led researchers to hypothesize that some and latitudinal inter-quartile range of all male geopositions
+spatial overlap occurs among these distant populations occurring during the identifiedperiod wasused.
+via trans-oceanic migrations by both sexes (Pardini et al. WhitesharkDNAwasextractedusingtheDNeasyqTissue
+2001; Bonfil et al. 2005). In the NEP, datafrom satellite Kit (Qiagen). Mitochondrial control region sequences were
+pop-up achival transmitting (PAT) tags have demon- obtained from the polymerase chain reaction using primers
+strated that white sharks tagged in California (Boustany (ProL2andPHeCacaH2)andconditionsdescribedinPardini
+et al. 2002; Weng et al. 2007) and at Guadalupe Island et al. (2001). Control region fragments were sequenced by
+off northern Mexico (Domeier & Nasby-Lucas 2008) Geneway Research, LLC (Hayward, CA, USA) and aligned
+share common oceanic habitats. However, the origin using Clustal W option in Bioedit (Hall 1999). Modeltest
+and relationship of NEP white sharks relative to SA and v.3.7 (Posada& Crandall1998)determinedthe best-fitevol-
+ANZ populations are unknown. utionary model (AIC criterion) to be TVMþIþG with a
+To determine the spatial dynamics and demographic gamma shape parameter equal to 0.9066 and proportion of
+scope of white sharks in the NEP and their relationship invariablesitesequalto0.7604.Thisinformationwasusedto
+to Southern Hemisphere populations, we used a combi- construct likelihood trees in PAUP v.4.0.2 (Swofford n.d.)
+nation of satellite tagging, passive acoustic monitoring fromwhichaheuristicsearchwith100bootstrapreplicatespro-
+andmtDNAanalysis.Ourgoalwastogeneticallycharac- ducedaconsensus50percentmajorityruledtree.ABayesian
+terize individuals for whom explicit broad scale (PAT tree was drawn using MrBayes v.3.1.2 (Huelsenbeck &
+tags) and finer coastal movements (acoustic tags) were Ronquist 2001) (starting parameters: GTRþIþG model,
+tracked for periods of up to 2 years. This approach lset¼6, nchains¼4, Revmatpr¼Dirichlet (1,1,1,1), 5
+enabled us to investigate contemporary movement pat- million generations). Burn-in was arbitrarily set at 10000.
+terns of an oceanic apex predator in the context of Estimates of alpha (0.06873) and proportion of invariable
+evolutionary scale gene flow in order to (i) evaluate the sites (0.8118) converged to 1. F statistics were estimated
+ST
+causes for onshore/offshore seasonal migration patterns, usingArlequinv.3.11fromgeneticdistancesderivedfromthe
+(ii) explore potential consequences of individual move- TVMþIþGmodel(asdeterminedbyModeltestv.3.7)and
+ment behaviour at the population level, and (iii) calculatedinTreeFinder(Jobb2008).
+determine the implications of site fidelity patterns for
+future population assessment and management.
+3. RESULTS AND DISCUSSION
+(a) Migratory cycle and evidence of site fidelity
+2. MATERIAL AND METHODS A total of 179 C. carcharias were tagged from 2000
+We deployed 97 satellite PAT tags (PAT 2.0, 3.0, 4.0 and to 2008 using satellite, acoustic and/or mtDNA tags
+Mk10-PAT; Wildlife Computers, Redmond, Washington, (electronic supplementary material, tables S1 and S2;
+USA) on white sharks. Data from 68 satellite tags (of 97 n¼47 individuals both sequenced and electronically
+deployments) were retrieved (electronic supplementary tagged). Acoustic and satellite tagging data collected
+material, table S1) including 14 recovered satellite tags with during tracking periods of up to 766 days (mean¼199
+archivalrecords,and54satellite-transmitteddatasets.Satellite days+97 s.d.) revealed site fidelity and repeated
+deployments rendered 6850 light-based longitude and 6016 homing in a highly structured seasonal migratory cycle
+latitudeestimates basedonlight andsea surface temperature with fixed destinations, schedule and routes. There were
+(SST) (Teo et al. 2004) as well as 68 global positioning 68 successfully transmitting or recovered satellite tags
+systemdeploymentlocations,and60Argosendpointpositions rendering 6978 longitude and 6144 latitude estimates
+from post-release satellite tag transmissions. Additionally, we (see §2). Additionally, 68338 acoustic transmissions
+deployed 78 individually coded acoustic transmitter tags from 78 tagged sharks have been recorded to date on
+(V16-4H; Vemco, Halifax, Nova Scotia) on white sharks in acoustic receivers (Vemco, VR-3; see electronic sup-
+2006 (n¼20), 2007 (n¼31) and 2008 (n¼27). The tags plementary material, methods S1) at four central
+were placed on free-swimming white sharks using a 59mm California locations including An˜o Nuevo Island (ANI),
+titanium dart with an 18–20cm monofilament leader and South Farallon Island (SEFI), Point Reyes (REY) and
+inserted into the dorsal musculature with a tagging pole TomalesPoint(TOM).Furtherdetectionshaveoccurred
+(Boustany et al. 2002; Weng et al. 2007). The 136kg test on receivers placed along the California coast between
+monofilament was protected by shrink-wrap (after 2007 33.5 and 41.58N as well near the islands of Oahu and
+hollow braided Dacron was added under the shrink-wrap to Hawaii. The distribution of geoposition estimates and
+protect from abrasion). Total length was estimated as each acoustic detection locations (n¼74354) across the
+shark swam alongside a research vessel of know length northeastern and central Pacific demonstrate that white
+(4.5–6m). Video and photography were used to help sharks were consistently focused on three core areas: (i)
+determinesexandindividualidentification. the North America shelf waters, (ii) the slope and off-
+Latitude and longitude estimates from satellite tags were shore waters of the Hawaiian archipelago, and (iii) the
+determined using previously described methods (Teo et al. offshore white shark ‘Cafe´’ (figure 1; Weng et al. 2007).
+2004; Weng et al. 2007) with updated software versions Each winter, white sharks left coastal aggregation sites
+(Wildlife Computers, WC-GPE v.1.02; sstlats v.0.9.5). off central California and migrated 2000–5000km off-
+Diving behaviour was quantified from high resolution shore to sub-tropical and tropical pelagic habitats
+Proc.R.Soc.B(2010)
+
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+White shark migrations S. J. Jorgensen et al. 681
+(a) (b) (c)
+(d ) (e) ( f )
+(g)
+50
+40
+30
+20
+10
+–170 –160 –150 –140 –130 –120 –110
+Figure 1. Site fidelity and homing of white sharks (Carcharodon carcharias) tagged along the central California coast during
+2000–2007 revealed by PATrecords. (a–f) Site fidelity demonstrated by six individual tracks (yellow lines; based on five-
+point moving average of geolocations). Triangles indicate tag deployment locations and red circles indicate satellite tag
+pop-up endpoints (Argos transmissions) for white sharks returning back to central California shelf waters after offshore
+migrations. (g) Site fidelity of all satellite tagged white sharks (n¼68) to three core areas in the NEP included the North
+American continental shelf waters, the waters surrounding the Hawaiian Island Archipelago and the white shark ‘Cafe´’.
+Yellow circles represent position estimates from light- and SST-based geolocations (Teo et al. 2004), and red circles indicate
+satellite tagendpoint positions (Argostransmissions), respectively.
+(figure1).Theirreturninlatesummertotheoriginaltag- dynamics of populations. Migration is an energetically
+ginglocationwasevidentfromlong-termtagdeployments costly endeavour. Long-distance ‘to and fro’ seasonal
+(n¼23 acoustic and n¼11 PAT deployments; see elec- migrations typically connect foraging and reproductive
+tronic supplementary material, figure S1) describing a grounds (Dingle 1996). For white sharks, both mating
+recurring ‘to and fro’ migratory pattern (Dingle 1996) andoceanicforagingarehypothesizedfunctionsexplaining
+(figure 2). Acoustic tags revealed a regular presence/ potential trade-offs for undertaking such extensive
+absence pattern in North American coastal habitats with migrations to offshore areas (time offshore¼234 days+
+presence peaking during the months of August through 45.2 s.d. measured from n¼10 returning satellite tags,
+February followed by near-complete absence during and 231.1 days+48 s.d. from n¼19 acoustic records)
+spring between mid-April and mid-July (figure 2a). This awayfromyear-roundcoastalpinnipedpreyconcentrations
+precise and repeatable site fidelity over the scale of years, (Le Beouf & Laws 1994; Long et al. 1996). Additionally,
+coupled with long-term photo-identification studies whitesharkmovementtowarmeroceanicwaterscoincides
+(Klimley & Anderson 1996; Anderson & Pyle 2003; with the peak period of cold upwelling in the California
+Domeier & Nasby-Lucas 2007), suggests that North Current (Pennington & Chavez 2000) suggesting a
+American coastal foraging hotspots are composed of a potentialenvironmentalinfluenceonthemigrationpattern.
+limited numberof seasonally returning individuals.
+Understanding the causes and consequences of move- (b) The white shark Cafe´
+ment at the individual level can provide important insight Both foraging and mating are cogent explanations for
+astohowthebehaviourofindividualsinfluencesthespatial spatial utilization patterns in the Cafe´. The name ‘Cafe´’
+Proc.R.Soc.B(2010)
+
+ONDJ FMAMJ J ASONDJ FMAMJ J ASONDJ FMAMJ J ASOND
+4
+3
+2
+1
+0
+impliesalocationwhereeitheroftheseactivitiesmightbe median¼457.0cm).Thissuggeststhatdifferentialhabi-
+initiated.TheCafe´ hasalsopreviouslybeenreferredtoas tat use by gender is likely to be related to some aspect of
+an ‘offshore focal area’ (Weng et al. 2007), and a ‘shared reproductionrather thanmorphologicaldissimilaritythat
+offshore foraging area’ (Domeier & Nasby-Lucas 2008). could, forexample,resultindifferencesintheswimming
+The Cafe´ lies within the eastern boundary of the North capabilities of the sexes (Wearmouth & Sims 2008).
+Pacific Gyre and was visited by 47 PAT-tagged white SomeforagingalmostcertainlymustoccurintheCafe´
+sharks(21males,14femalesand12unsexedindividuals) regionsincefastingseemsunlikelyoversuchanextended
+(figure 3). Rapid oscillatory diving, revealed by four period. Oscillatory diving could reflect searching behav-
+archival records from recovered tags (n¼4 males), is a iour for prey. Vertical movement rates were greatest
+characteristic behaviour of white sharks visiting the Cafe´ from about 100 to 200m depth, relatively shallower
+(Weng et al. 2007; Domeier & Nasby-Lucas 2008). But than the average maximum depth of approximately
+while white sharks began arriving around the Cafe´ as 400m (figure 4). Shoaling of the oxygen minimum
+earlyasDecemberthissignaturedivingbehaviour,result- layerinthetropicaleasternPacificisthoughttocompress
+ing in an order of magnitude increase in vertical theverticalhabitatofpredatorssuchasbillfishandtunas
+displacement rate (from a mean of 0.02ms21+0.022 (Prince & Goodyear 2006). The Cafe´ occurs near this
+s.d. to 0.21+0.074ms21, respectively; t-test, p¼ shoaling hypoxic area; a boundary where these potential
+0.003), began only at the peak offshore period between prey species could become concentrated and targeted by
+the mid-April and mid-July (figure 4). During this ‘high white sharks. If foraging is a primary function of the
+energy’ diving period, male white sharks converged Cafe´ then the observed sexual segregation may reflect
+within an approximately 250km radius centred around differential nutritional demands or energetic budgets
+23.37+2.888N s.d. and 132.71+2.168W s.d. (n¼16 related to gestation (Wearmouth & Sims 2008).
+males totalling 323 latitude and 363 longitude estimates, Alternatively, the Cafe´ may function primarily as a
+respectively,during5separateyears).Thedescribedarea mating area. Mating is likely to occur where males and
+was surprisingly small (inter-quartile elliptical area smal- femalesoverlapconsistently.Observedoverlapwasminimal
+ler than Panama) considering geolocation error (Teo near Hawaii but occurred at coastal sites and at the Cafe´
+et al. 2004), potential variation from year to year and (figures 3 and 4). No direct or indirect evidence of copu-
+the regionally homogeneous pelagic environment. lation at North American coastal sites has ever been
+During the same time period, 13 females (out of 15 still reported, despite decades of observation (Anderson &
+carrying satellite tags) visited the Cafe´ area, but in con- Pyle 2003; Domeier & Nasby-Lucas 2008). Reported
+trast with males, were dispersed over a broader spatial incidental captures of neonates in the Southern California
+domain, moving in and out of where males converged, Bight peak between Julyand October (mean recordedTL
+rather than remaining there (figures 3 and 4). In many during those months was 1.41, 1.65, 1.69 and 1.73m
+organisms sexual segregation may result from sexual respectively) (Klimley 1985) suggesting that parturition
+dimorphism in body size (Wearmouth & Sims 2008). occursthere during spring and summer (Francis 1996). If
+Interestingly, there was no significant size difference C. Carcharias gestation period is greater than 12 months
+among the tagged male and female white sharks visiting andlikelyaround18monthsashasbeenproposed(Francis
+the Cafe´ (p¼0.984, Mann-Whitney rank sum test; 1996;Mollet et al. 2000), copulationwould have to occur
+n¼15 males, median¼453.5cm; n¼16 females, sometime between March and August. This coincides
+etar
+noitceted
+(a) 2006 2007 2008
+(b)
+120
+130
+140
+150
+160
+170
+180
+ONDJ FMAMJ J ASONDJ FMAMJ J ASONDJ FMAMJ J ASOND
+)W
+°(
+edutignol
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+682 S. J. Jorgensen et al. White shark migrations
+offshore onshore offshore onshore offshore
+2006 2007 2008
+Figure2.Whitesharkmigratorycycleandsitefidelityrevealedbyacombinationofacousticandsatellitetagging.(a)Detec-
+tions of tagged white sharks byan arrayof acoustic receivers (see figure 5b for map) along the central California coast show
+seasonal presence and absence pulses. Twenty individuals carried acoustic tags deployed in 2006 (red bars), 31 in 2007
+(blue bars) and 27 in 2008 (green bars), respectively. The number of detections per day was normalized by the number of
+sharkstaggedandthenumberofactivereceivers.Dashedlineindicateswhenacoustictaggingbegan.(b)Longitudegeolocation
+estimates from PAT tag records between October 2005 and June 2008 show a corresponding seasonal onshore–offshore
+migrationpattern. Shading indicates peakonshore periods.
+Proc.R.Soc.B(2010)
+
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+White shark migrations S. J. Jorgensen et al. 683
+January February March
+n
+n =
+=
+1
+2
+9
+6 n
+n =
+=
+1
+1
+7
+9 n
+n =
+=
+1
+2
+4
+0
+n = 14 n = 13 n = 12
+April May June
+n
+n
+n =
+=
+=
+1
+1
+1
+4
+9
+2
+n
+n
+n =
+=
+=
+1
+1
+8
+4
+5 n
+n
+n =
+=
+=
+1
+1
+7
+3
+1
+July August September
+n
+n
+n =
+=
+=
+1
+8
+6
+3
+n
+n
+n =
+=
+=
+1
+8
+2
+1
+n
+n
+n =
+=
+=
+8
+1
+3
+October November December
+n = 6 n = 20 n = 19
+n
+n
+=
+=
+1
+4
+4 n
+n
+=
+=
+2
+1
+9
+3
+n
+n
+=
+=
+2
+1
+8
+3
+Figure 3. Seasonal migratory pattern and distribution of male (n¼32), female (n¼23) and unsexed (n¼14) white sharks
+taggedincentralCalifornia(arrow)withPATtags.Yellow(male),magenta(female)andgrey(unsexed)circlesrepresentpos-
+ition estimates from light- and SST-based geolocation. The peak offshore period was between April and July and the peak
+onshore period between September and November, respectively. Male positions are plotted over female, then unsexed pos-
+itions, respectively, showing a higher aggregation of males in the Cafe´ between April and July, while females moved in and
+out ofthesamearea.
+withthepeakperiodofactivityintheCafe´,whenvirtually along the entire 3000km archipelago from the big island
+all males still bearing PAT tags occurred there (figures 3 of Hawaii extending through the Papaha¯naumokua¯kea
+and 4). If mating occurs in the Cafe´, periodic segregation Marine National Monument to Laysan Island and
+couldreflectrefugingbyfemalesfromcostlymatingactivi- Midway Atoll (electronic supplementary material, figure
+ties(Wearmouth&Sims2008).Additionally,sometagged S2). While this distribution includes areas with colonies
+females remained offshore (four out of eight) or in the of endangered monk seals (Baker et al. 2007), detailed
+Southern California Bight nursery habitat (one out of dive records from four recovered satellite tags (three
+eight) through August and as late as November (figures 3 females and one unsexed; three separate years) indicated
+and 4) consistent with previous observations that females that the dominant behaviour, when not transiting (Weng
+may only return to coastal aggregation sites every second etal.2007),wasaprecisedielverticalmigration,between
+year owing to an extended reproductive cycle (Anderson thesurfaceand600m,consistentwithforagingwithinthe
+& Pyle 2003; Domeier & Nasby-Lucas 2007). deep scattering layer community (Shepard et al. 2006)
+(electronic supplementary material, figure S3).
+(c) The Hawaiian archipelago
+Hawaiiislikelytobeanimportantforagingareaforwhite (d) Fine-scale coastal spatial dynamics
+sharks. Extensive use of waters surrounding the Hawaiian Whitesharkcoastalhabitatutilizationcomprisesanetwork
+island archipelago in winter and spring was evident from ofhighresidence‘primary’andmoretransitory‘hub’focal
+13 satellite tag records (22% of tags with offshore tracks) points with direct travel between them. Upon their return
+and five acoustic tags (10% of 2006 and 2007 deploy- tothecoast,acousticallytaggedwhitesharkswereroutinely
+ments) detected opportunistically by receivers stationed detected by receivers at a number of central California
+near theislandsofOahuandHawaii(togethercomprising locations.Fouroftheselisteningstationsaccountedforadis-
+six males, six females and six unsexed individuals) proportionately high number of detections during the
+(figure 1). The most precise geopositions and acoustic coastalaggregationphase,revealingapreferenceforalim-
+records from Hawaii included Argos endpoint trans- ited number of key hotspots (figure 5). Frequent and
+missions (n¼8) with location errors of 150m s.d. (Teo persistentdetections(mean¼17.93detectionsperindivid-
+et al. 2004) and acoustic tags detected at fixed locations ual per day, maximum¼207, s.d.¼19.373) within the
+(n¼5). These occurred in slope and near shore waters limited acoustic range (approx. 250m; see electronic
+Proc.R.Soc.B(2010)
+
+180
+(a) (b)
+170
+160
+150
+140
+130
+120
+0 0.1 0.2
+0.3 (c)
+fraction
+0.2
+0.1
+140 0
+(d )
+200
+130
+400
+120
+140 0
+(e) 200
+130
+400
+120
+140 0
+( f )
+200
+130
+120
+140
+(g)
+130
+120
+supplementary material, methods S1) of the stationary wereremarkablyfewandshortindurationexceptwhensat-
+receivers suggested near-constant patrolling (Goldman & ellitetagresultsshowedsharksmigratedtooffshorewaters
+Anderson1999;Klimleyetal.2001)atthesekeylocations (figure 5a and electronic supplementary material, figure
+over residence periods extending from days to months S4).Thebrieflapsesduringthecoastalphaseprobablyrep-
+(maximum¼107 days and minimum¼1; figure 5 and resented visits to additional focal sites outside of the
+electronic supplementary material, figure S4). These resi- instrumented network. One location that was recently
+dencyperiodswerepunctuatedattimesbyrelativelyrapid notedincludestheentrancetotheSanFranciscoBay.Five
+transitstotheothermonitoredsites,awayfromtheoriginal individuals were briefly detected by acoustic receivers
+tagging location (mean transit rate¼38.16kmd21+ (installed to detect salmon smolt) spanning the entrance
+24.97 s.d.), where sharks once again remained resident just inside the Bay (electronic supplementary material,
+andfrequentlydetectedbyreceivers.Residencewaslongest figureS5).
+at SEFI (mean¼35+27.8 s.d.; maximum¼107 days)
+and ANI (mean¼23+22.5 s.d.; maximum¼101 days), (e) Population divergence
+the two primary island elephant seal rookeries in central The electronic tracking data presented here overlap
+California(LeBeouf&Laws1994).Relativelylittlemove- remarkably with a second population of NEP white
+mentwasdetecteddirectlybetweenSEFIandANI(fiveof sharks tagged off Mexico near Guadalupe Island
+160 between-site transits), whereas transits were frequent (Domeier & Nasby-Lucas 2008). Together both datasets
+to and from sites with briefer residence (figure 5b,c), for reveal the adherence of satellite (n¼123) and acoustic
+exampletherewere92transitsbetweenREY(mean¼4+ (n¼78) tagged white sharks to a fixed geographical
+2.7, maximum¼14 days residence) and TOM (mean¼ range with no evidence of straying or spatial overlap
+9+11.9, maximum¼91 days residence). The periods with ANZ. This result has implications for a white
+whentagged sharkswere notdetectedwithin this network shark population unique to North American shores.
+)m(
+htped
+400
+0
+0.8 200
+400
+)1–s
+m(
+0.6
+0.4
+0.2
+O N D J F M A M J J A S O N
+month
+lacitrev yticolev
+)W
+°(
+edutignol
+)1–s
+m(
+)W
+°(
+edutignol
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+684 S. J. Jorgensen et al. White shark migrations
+Figure4.MaleandfemaleC.carchariasmovementandhabitatuseatthewhiteshark‘Cafe´’.(a)Longitudegeolocationsof32
+males(black)and23females(magenta)taggedwithsatellitetagsduring7separateyearsplottedoveroneseasonalcyclerevealed
+theconsistentconvergingofmalesnear1338W(Cafe´)betweenAprilandJuly.(b)Thefrequencyofgeolocationsoverlongitude
+demonstratesthatwhileoffshore,males(black)aremorefocusedintheCafe´whilefemales(magenta)aremoredispersedbetween
+the Cafe´ andHawaii. (c) Rapid oscillatory diving behaviour inthe Cafe´ identified (from archival recovery tags) byan orderof
+magnitude increase in median vertical displacement rate occurring between 15 April and 15 July (n¼4 sharks; p¼0.003;
+t-test). Bars indicate the average median displacement rate among individuals (n¼4;+s.d.). (d–g) Four individual archival
+records(allmale;PAT#s45,49,54and22;electronicsupplementarymaterial,tableS1)recoveredfromwhitesharksvisiting
+theCafe´showinglongitude(leftaxis),depth(rightaxis)andverticaldisplacementrate(colourscale)overtime.Oscillatorydiving
+occursprimarilybetween15Apriland15July,duringthesameperiodwhenmalesaremostaggregated,despiteearlierarrival.
+Proc.R.Soc.B(2010)
+
+(a) 51
+50
+49
+48
+47
+46
+45
+44
+43
+42
+41
+40
+39
+38
+37
+36
+35
+34
+33
+32
+31
+30
+29
+28
+27
+26
+25
+24
+23
+22
+21
+20
+19
+18
+17
+16
+15
+14
+13
+12
+11
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+N D J F M A M J J A S O N D J F M A M J J A S O N D
+2007 2008
+(b) (c)
+Toexamineifsitefidelityobservedfromelectronictag- (bootstrap¼58%, Bayesian posterior probability¼60%)
+gingwasassociatedwithageneticallydiscretepopulation, of relatively recently derived lineages.
+we compared mitochondrial control region sequences TherelativedegreeofdivergencewithinthisNEPclade
+(1109 base pairs) from biopsies of 47 tagged and 12 was quite low. Nucleotide diversity for the NEP (p¼
+untagged (electronic supplementary material, tables 0.00131+0.00089) was the lowest among all three
+S1 and S2) NEP white sharks sampled in California to regions (p¼0.00488+0.00286 and p¼0.00395+
+published sequences (GenBank) from SA and ANZ 0.00231 for SA and ANZ, respectively). Twenty unique
+(Pardini et al. 2001). Strong clustering of these NEP mtDNA haplotypes were detected (h¼0.79), but 60 per
+sharks with those from ANZ was evident (figure 4), yet centofthesamplesbelongedtojusttwooftheselineages.
+NEP sharks formed a unique monophyletic clade SharkmtDNAisknowntoundergoareducedrateofbase
+rebmun
+gat
+citsuoca
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+White shark migrations S. J. Jorgensen et al. 685
+TOM
+8
+REY from\to TOM REY SEFI ANI
+4
+TOM — 47 5 9
+SEFI 35
+REY 47 — 15 6
+SEFI 1 14 — 2
+ANI 23
+ANI 4 7 3 —
+0 25 50 100 km
+Figure 5. White sharks tagged with acoustic transmitters along the central California coast (2006 and 2007 deployments)
+detectedbyacousticreceiversrevealperiodsofpresenceandabsence.(a)Acousticdetectionsovertimerevealedthepresence
+(1-day vertical bands coloured by location; see panel (b) for colour key; Hawaii indicated by cyan) and absence (dark blue;
+betweenfirstandlastdetections)ofindividualsnearreceivers(250mdetectionrange).Circles,colouredbylocation,represent
+thepresenceofindividuals(photographed)withfailedtags(electronicsupplementarymaterial,figureS1).Trianglesindicate
+startandendtimesfordatacollection,colouredbylocation,respectively.(b)Receiverlocationsscaledinsizebymeanresidence
+time(daysintext)fromnorthtosouthincludeTOM(green),REY(yellow),SEFI(orange)andANI(red).Linesconnecting
+locationsarescaledinthicknessrelativetothenumberoftransitsbetweenadjoiningsites.(c)Thenumberoftransitsbywhite
+sharksbetweenreceiver sites determined fromacoustic detection at one site followedbya subsequent detection at another.
+Proc.R.Soc.B(2010)
+
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+686 S. J. Jorgensen et al. White shark migrations
+GU002302-CA
+GU002321-CA
+GU002320-CA
+GU002319-CA
+GU002318-CA
+GU002317-CA
+GU002316-CA (2)
+GU002315-CA
+GU002314-CA
+60 GU002313-CA
+58 GU002312-CA
+GU002311-CA
+GU002310-CA
+GU002309-CA
+GU002308-CA
+GU002307-CA (18)
+GU002306-CA
+GU002305-CA
+GU002304-CA (2)
+100 GU002303-CA (21)
+100 AY026198-AU
+67 AY026206-AU
+89 AY026214-SA 61 A A Y Y 0 0 2 2 6 6 2 1 0 9 1 9 -A -A U U
+AY026217-SA
+94 AY026210-NZ
+AY026212-SA (2)
+59 AY026196-AU
+AY026219-SA 80
+AY026203-AU
+AY026211-AU
+AY026200-AU
+AY026221-SA
+89 AY026204-AU
+AY026218-SA
+63 AY026205-AU
+AY026216-SA (5)
+AY026197-AU
+AY026215-SA
+AY026209-NZ
+0.1 AY026208-NZ
+AY026207-NZ
+scale
+AY026202-AU
+genetic distance
+Figure6.PhylogenyofuniquehaplotypesfoundinIndo-PacificwhitesharksinferredfromcomparisonsofmitochondrialDNA
+control region sequences (1109 base pairs) of 59 individuals from the central California coast with previously published
+sequencesfromSAandANZ.Bayesiantreebranchlengthsreflectsubstitutionsper site.Thenumberofsamplescomprising
+eachhaplotypeisgiveninparenthesesifgreaterthan1.GenBankaccessionnumbersareindicatedforeachhaplotypefollowed
+by the location of the sample. Bayesian posterior probabilities are indicated above nodes while likelihood bootstrap values
+are shown below. NEP sharks from California (CA) form a monophyletic clade (bootstrap¼58%, Bayesian posterior
+probability¼60%).Individuals from thetwodominant lineageswithin this cladehad similar migratory patterns.
+substitutioncomparedwithothervertebrates(Martinetal. Table 1. Population comparisons (F ) among Indo-Pacific
+ST
+1992).Nonetheless,webelievethesmallnumberofsubsti- whitesharksC.carcharias.
+tutions (1.3 mean pairwise differences) among NEP
+haplotypes along with the short, star-like branching 1 2 3
+(figure 6) is indicative of a population established from a
+1.ANZ —
+limited number of founders sometime during the Late
+2.SA 0.93302*** —
+Pleistocene. The NEP population is more similar to,
+3.NEP 0.68217*** 0.96995*** —
+and a clear descendent, of the ANZ group. However,
+highly significant population divergences (pairwise ***SignificantF (p,0.0001).
+ST
+F ¼0.68, p,0.0001, table 1) indicate that since their
+ST
+introduction into the NEP, female white sharks defined oceanic core areas. At the regional scale individ-
+aggregating off California have maintained little gene uals tagged off central California returned to this same
+flow with the southwestern PacificANZ population. coastal region. Likewise, white sharks tagged off Guada-
+MaternallyinheritedmtDNAclearlydividesNEPand lupe Island (1000km from central California) also
+ANZwhitesharkpopulationsinthePacific;however,itis returnedtotheirrespectiveregiondespiteextensiveover-
+unknown whether genetic divergence is maintained pri- lapping at the Cafe´ (Domeier & Nasby-Lucas 2008). At
+marily by females as has been suggested between SA the local scale, within the central California region, indi-
+and ANZ populations (Pardini et al. 2001). Future ana- viduals exhibited clear preferences for particular coastal
+lyses of microsatellite and other nuclear loci will help sites separated by only kilometres to which they consist-
+determine whether the ancestral connection between ently homed following offshore periods or occasional
+ANZ and NEP populations is explained by the historical visits to similar adjacent sites (figure 6).
+translocation of ‘founder’ females along with complex Preferenceforasmallsubsetofavailablecoastalforaging
+male gene flow (Pardini et al. 2001; Bonfil et al. 2005), sites is noteworthy given an extensive capacity for move-
+orwhetherbothsexesactuallysharethesamephilopatric ment. Recurring site fidelity at familiar sites is likely to
+life history, as tagging strongly suggests. increaseforagingsuccessforwhitesharks.Theoreticaland
+empiricalconsensusindiversevertebratetaxasuggeststhat
+(f) Site fidelityand population structure spatial familiarity, particularly in topographically complex
+Carcharodoncarchariasindividualsexhibitedsitefidelityat habitats,canimproveforagingefficiency,territorialdefence
+multiple scales. At the ocean basin scale, white sharks andpredatorescape,ultimatelyleadingtoincreasedindivid-
+made predictable long-distance migrations to and from ualfitness(Stamps1995;VanMoorteretal.2009).Previous
+Proc.R.Soc.B(2010)
+
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+White shark migrations S. J. Jorgensen et al. 687
+activetelemetrictrackingatSEFIdemonstratedthatwhite Baker, J. D., Polovina, J. J. & Howell, E. A. 2007 Effect of
+sharks patrolled shallow foraging habitat (approx. 30m) variable oceanic productivity on the survival of an upper
+closetoandhighlycorrelatedwithrugosebathymetry,and trophic predator, the Hawaiian monk seal Monachus
+larger individuals favoured specific discrete areas around schauinslandi. Mar. Ecol. Prog. Ser. 346, 277. (doi:10.
+3354/meps06968)
+theisland(Goldman&Anderson1999).Persistentsitefide-
+Baum, J., Myers, R., Kehler, D., Worm, B., Harley, S. &
+lity to highly localized coastal sites (e.g. ANI or SEFI;
+Doherty, P. 2003 Collapse and conservation of shark
+figure 4) despite periodic visits to the equivalent adjacent
+populations in the Northwest Atlantic. Science 299,
+sitessuggeststhatthecostofrelocationmayoutweighpoten-
+389–392. (doi:10.1126/science.1079777)
+tialbenefitsofre-establishingfidelityinlessfamiliarlocations Bonfil,R.,Meyer,M.,Scholl,M.,Johnson,R.,O’Brien,S.,
+(Stamps 1995). Site fidelity across multiple scales in the Oosthuizen, H., Swanson, S., Kotze, D. & Paterson, M.
+NEPindicatesalowlikelihoodforindividualsofthispopu- 2005 Transoceanic migration, spatial dynamics,
+lation reaching ANZ, which is supported by significant and population linkages of white sharks. Science 310,
+geneticdivergencefromtheANZpopulation. 100–103. (doi:10.1126/science.1114898)
+Boustany, A. M., Davis, S., Pyle, P., Anderson, S.,
+Le Boeuf, B. & Block, B. 2002 Expanded niche for
+(g) Conclusions and management implications
+whitesharks.Nature415,35–36.(doi:10.1038/415035b)
+While the ecological purpose of the predictable onshore/
+Bruce, B. D., Stevens, J. & Malcolm, H. 2006 Movements
+offshore seasonal migration pattern is an ongoing topic and swimming behaviour of white sharks (Carcharodon
+of investigation (i.e. foraging versus mating), the evol- carcharias) in Australian waters. Mar. Biol. 150,
+utionary implications of this pattern had not previously 161–172. (doi:10.1007/s00227-006-0325-1)
+been explored. Based on our combined telemetry and Castro,A.,Stewart,B.,Wilson,S.,Hueter,R.,Meekan,M.,
+genetic dataset, we uncovered new details providing Motta, P., Bowen, B. & Karl, S. 2007 Population
+insight into the purpose of these energetically costly genetic structure of Earth’s largest fish, the whale shark
+(Rhincodon typus).Mol. Ecol. 16,5183–5192.
+movement patterns. Further, we conclude that this ten-
+Cavanagh,R.&Gibson,C.2007Overviewoftheconservation
+dency towards philopatric migration patterns may serve
+statusofcartilaginousfishes(Chondrichthyans)inthemediter-
+as a primary mechanism of isolation for the NEP white
+ranean sea.Gland, Switzerland: IUCN.
+shark population over evolutionary time scales.
+Compagno, L. 1984 Sharks of the world. FAO species
+Our findings show that NEP white sharks form a
+catalogue. Vol. 4. Part 1.FAOFish. Synop. 125, 1–249.
+demographically isolated population with clearly defined Dingle, H. 1996 Migration: the biology of life on the move.
+spatial demarcation. The geographical isolation revealed New York,NY:Oxford University Press.
+from electronic tagging coupled with significant genetic Dingle,H.&Holyoak,M.2001Theevolutionaryecologyof
+(mtDNA) divergence evident from monophyletic clade movement.InEvolutionaryecology:conceptsandcasestudies
+structureindicatesthatNEPsharks,particularlyfemales, (eds D. J. Roff, D. Fairbairn & C. Fox), pp. 247–261.
+are isolated from previously studied populations in the New York,NY:Oxford University Press.
+Domeier, M. & Nasby-Lucas, N. 2007 Annual re-sightings
+South Indo-Pacific, specifically ANZ and SA. The
+of photographically identified white sharks (Carcharodon
+highly predictable seasonal distribution of NEP white
+carcharias) at an eastern Pacific aggregation site (Guada-
+sharks including repeated homing to and focus at a net-
+lupe Island, Mexico). Mar. Biol. 150, 977–984. (doi:10.
+work of key coastal hotspots highlights where future
+1007/s00227-006-0380-7)
+population assessment and monitoring can be effectively Domeier,M.&Nasby-Lucas,N.2008Migrationpatternsof
+conducted within US territorial waters. These results white sharks Carcharodon carchariastagged at Guadalupe
+further emphasize the need for coordinated ocean Island, Mexico, and identification of an eastern Pacific
+management between the USA and Mexico. shared offshore foraging area. Mar. Ecol. Prog. Ser. 370,
+221–237. (doi:10.3354/meps07628)
+This project was funded by the Sloan, Moore and Packard
+Dulvy, N. et al. 2008 You can swim but you can’t hide: the
+Foundations as a part of the Tagging of Pacific Pelagics
+global status and conservation of oceanic pelagic sharks
+(TOPP) programme of the Census of Marine Life. The
+and rays. Aquat. Conserv. Mar. Freshwat. Ecosyst. 18,
+Monterey Bay Aquarium Foundation also provided financial
+459–482. (doi:10.1002/aqc.975)
+support. We thank J. McKenzie, M. Ru¨ckert, P. Kanive,
+Francis, M. C. 1996 Observations on a pregnant white
+J. Barlow, T. Brandt, A. Carlisle, S. McAfee, S. Lucas,
+shark with a review of reproductive biology. In Great
+A.Boustany,P.Castilho,C.Farwell,C.Harrold,J.O’Sullivan,
+white sharks: the biology of Carcharodon carcharias,
+J. Ganong, L. Alter, R. Matteson, K. Weng, M. Castleton,
+pp. 157–172. San Diego,CA:Academic Press.
+S. Teo, D. Kohrs, L. Rodriguez, G. Strout, C. Wisner,
+A. Swithenbank, C. Logan, G. Shillinger, T. O’Leary for Goldman, K. & Anderson, S. 1999 Space utilization and
+assistance with fieldwork, lab work, data processing and swimming depth of white sharks, Carcharodon carcharias,
+editing. We are grateful to SeaLife Conservation, R. Repass, at the South Farallon Islands, central California. Environ.
+E. Homerand crewof the R.S.V. Derek M. Bayliss for vessel Biol.Fishes56,351–364.(doi:10.1023/A:1007520931105)
+support. We thank the following acoustic monitoring system Hall,T.A.1999BioEdit:auser-friendlybiologicalsequence
+users for sharing data from their receivers: K. Holland, alignment editor and analysis program for Windows
+C. Meyer, T. Clark, C. Grimes, A. Ammann, R. Starr, 95/98/NT. NucleicAcids Symp.Ser.41,95–98.
+A. Greenley and J. Watson. The project was conducted with Hoelzel, A., Shivji, M. S., Magnussen, J. & Francis, M. P.
+permits from CDFG, MBNMS, GFNMS, NMFS, NPS and 2006 Low worldwide genetic diversity in the basking
+underStanfordUniversityanimalcareprotocol10765. shark (Cetorhinus maximus). Biol. Lett. 2, 639–642.
+(doi:10.1098/rsbl.2006.0513)
+Huelsenbeck,J.P.&Ronquist,F.2001MRBAYES:Bayesian
+REFERENCES inference of phylogenetic trees. New York, NY: Oxford
+Anderson,S.&Pyle,P.2003Atemporal,sex-specificoccur- UniversityPress.
+rence pattern among white sharks at the South Farallon Jobb, G. 2008 Treefinder version of January 2008. Munich,
+Islands, California. Calif.Fish Game 89,96–101. Germany.Distributedbytheauthoratwww.treefinder.de.
+Proc.R.Soc.B(2010)
+
+Downloaded from http://rspb.royalsocietypublishing.org/ on April 15, 2018
+688 S. J. Jorgensen et al. White shark migrations
+Klimley, A. 1985 The areal distribution and autoecology of Posada,D.&Crandall,K.1998MODELTEST:testingthe
+the white shark, Carcharodon carcharias, off the west model of DNA substitution. Bioinformatics 14, 817–818.
+coast of North America. Memoirs South. Calif. Acad. Sci. (doi:10.1093/bioinformatics/14.9.817)
+9,15–40. Prince, E. & Goodyear, C. 2006 Hypoxia-based
+Klimley,A.&Anderson,S.1996Residencypatternsofwhite habitat compression of tropical pelagic fishes. Fish.
+sharks at the South Farallon Islands, California. Great Oceanogr. 15, 451–464. (doi:10.1111/j.1365-2419.2005.
+white sharks: the biology of Carcharodon carcharias, pp. 00393.x)
+365–374. San Diego,CA:Academic Press. Shepard,E.L.C.,Ahmed,M.Z.,Southall,E.J.,Witt,M.J.,
+Klimley, A. & Nelson, D. 1984 Diel movement patterns of Metcalfe,J.D.&Sims,D.W.2006Dielandtidalrhythms
+the scalloped hammerhead shark (Sphyrna lewini) in in diving behaviour of pelagic sharks identified by signal
+relation to El Bajo Espiritu Santo: a refuging central- processing of archival tagging data. Mar. Ecol. Prog. Ser.
+position social system. Behav. Ecol. Sociobiol. 15, 328,205–213. (doi:10.3354/meps328205)
+45–54.(doi:10.1007/BF00310214) Shivji,M.S.,Chapman,D.D.,Pikitch,E.K.&Raymond,P.W.
+Klimley,A.,LeBoeuf,B.,Cantara,K.,Richert,J.,Davis,S.& 2005Geneticprofilingrevealsillegalinternationaltradein
+Van Sommeran, S. 2001 Radio acoustic positioning as a fins of the great white shark, Carcharodon carcharias.
+tool for studying site-specific behavior of the white Conserv. Genet. 6, 1035–1039. (doi:10.1007/s10592-
+shark and other large marine species. Mar. Biol. 138, 005-9082-9)
+429–446. (doi:10.1007/s002270000394) Stamps, J. 1995 Motor learning and the value of
+LeBeouf,B.J.&Laws,R.M.1994Elephantseals:population familiar space. Am. Nat. 146, 41–58. (doi:10.1086/
+ecology, behavior, and physiology. Berkeley, CA: University 285786)
+of California Press. Switzer,P.V.1993Sitefidelityinpredictableandunpredict-
+Long, D., Hanni, K., Pyle, P., Roletto, J., Jones, R. & able habitats. Evol. Ecol. 7, 533–555. (doi:10.1007/
+Bandar,R.1996Whitesharkpredationonfourpinniped BF01237820)
+species in central California waters: geographic and Swofford, D. n.d. PAUP*. Phylogenetic analysis using parsi-
+temporal patterns inferred from wounded carcasses. In mony (*and other methods). Version 4. Sunderland, MA:
+Great white sharks: the biology of Carcharodon carcharias Sinauer Associates.
+(eds A. P. Klimley & D. G. Ainley), San Diego, CA: Teo, S., Boustany, A., Blackwell, S., Walli, A., Weng, K. &
+Academic Press,pp.263–274. Block, B. 2004 Validation of geolocation estimates based
+Martin,A.P.,Naylor,G.J.P.&Palumbi,S.R.1992Ratesof onlightlevelandseasurfacetemperaturefromelectronic
+mitochondrial DNA evolution in sharks are slow tags. Mar. Ecol. Prog. Ser. 283, 81–98. (doi:10.3354/
+compared with mammals. Nature 357, 153–155. meps283081)
+(doi:10.1038/357153a0) Van Moorter, B., Visscher, D., Benhamou, S., Borger, L.,
+Mollet,H.,Cliff,G.,Pratt,H.&Stevens,J.2000Reproduc- Boyce, M. & Gaillard, J. 2009 Memory keeps you at
+tivebiologyofthefemaleshortfinmako,Isurusoxyrinchus home: a mechanistic model for home range emergence.
+Rafinesque, 1810, with comments on the embryonic Oikos,118,641–652.
+development oflamnoids.Fish. Bull.98,299–318. Wearmouth, V. J. & Sims, D. 2008 Sexual segregation in
+Myers, R. & Worm, B. 2003 Rapid worldwide depletion of marine fish, reptiles, birds and mammals: behaviour
+predatory fish communities. Nature 423, 280–283. patterns, mechanisms and conservation implications.
+(doi:10.1038/nature01610) Adv. Mar. Biol. 54, 107–170. (doi:10.1016/S0065-
+Palsboll, P., Berube, M. & Allendorf, F. 2007 Identification 2881(08)00002-3)
+of management units using population genetic data. Weng,K.,Boustany,A.,Pyle,P.,Anderson,S.,Brown,A.&
+Trends Ecol. Evol. 22, 11–16. (doi:10.1016/j.tree.2006. Block, B. 2007 Migration and habitat of white sharks
+09.003) (Carcharodon carcharias) in the eastern Pacific Ocean.
+Pardini,A.T.etal.2001Sex-biaseddispersalofgreatwhite Mar. Biol. 152, 877–894. (doi:10.1007/s00227-007-
+sharks.Nature412,139–140. (doi:10.1038/35084125) 0739-4)
+Pennington,J.&Chavez,F.P.2000Seasonalfluctuationsof Weng, K., Foley, D., Ganong,J., Perle, C., Shillinger, G. &
+temperature, salinity, nitrate, chlorophyll and primary Block,B.2008Migrationofanupper trophiclevelpred-
+production at station H3/M1 over 1989–1996 in ator, the salmon shark Lamna ditropis, between distant
+Monterey Bay, California. Deep Sea Res. Part II 47, ecoregions. Mar. Ecol. Prog. Ser. 372, 253–264. (doi:10.
+947–973. (doi:10.1016/S0967-0645(99)00132-0) 3354/meps07706)
+Proc.R.Soc.B(2010)
+----------------------------------------
+
+GENERATED QUERIES
+1. electronic tagging genetic research population structure pelagic marine predators
+2. migration patterns gene flow discrete population management units conservation priority oceanic sharks
+3. satellite tagging passive acoustic monitoring genetics eastern Pacific white sharks migratory cycle
+4. site fidelity homing behavior northeastern Pacific population genetic distinctness phylogenetic clades
+5. mitochondrial DNA genetic divergence demographically independent management unit
+6. movement behavior individual organisms population ecology dynamics open ocean
+7. site fidelity oceanic migratory sharks white sharks spatial dynamics
+8. electronic tagging genetic technologies movement patterns population structure high-seas predators
+9. white sharks circumglobal distribution South Africa Australia New Zealand northeastern Pacific
+10. white shark clades mitochondrial DNA analysis genetically distinct populations
+11. satellite tagging genetics spatial overlap trans-oceanic migrations
+12. satellite tagging passive acoustic monitoring mitochondrial DNA analysis spatial dynamics demographic scope white sharks
+13. onshore offshore seasonal migration patterns individual movement behavior population level implications
+14. white shark Cafe´ offshore focal area oscillatory diving behavior foraging mating
+15. Hawaiian archipelago white sharks foraging area deep scattering layer community
+16. coastal spatial dynamics acoustic tagging site fidelity network hotspots
+17. population divergence white sharks mitochondrial control region sequences genetic isolation
+18. philopatric migration patterns population isolation northeastern Pacific white sharks
+19. predictable seasonal distribution white sharks coastal hotspots population assessment monitoring
+
+SEARCH STATISTICS
+openalex_count=92
+scholar_count=0
+s2_count=0
+total_unique=73
+
+RESULTS BY CLAIM
+
+CLAIM 1: electronic tagging genetic research population structure pelagic marine predators
+  [1] score=0.974181679524508 year=2009 citations=349 title=Philopatry and migration of Pacific white sharks
+  [2] score=0.40666666666666673 year=2011 citations=833 title=Man and the Last Great Wilderness: Human Impact on the Deep Sea
+  [3] score=0.39818856361047966 year=2010 citations=447 title=Impacts of hypoxia on the structure and processes in pelagic communities (zooplankton, macro-invertebrates and fish)
+
+CLAIM 2: migration patterns gene flow discrete population management units conservation priority oceanic sharks
+  [1] score=0.9800012577250194 year=2009 citations=349 title=Philopatry and migration of Pacific white sharks
+  [2] score=0.5625 year=2010 citations=670 title=Regional Management Units for Marine Turtles: A Novel Framework for Prioritizing Conservation and Research across Multiple Scales
+  [3] score=0.3532861936958053 year=2007 citations=330 title=Biotelemetry and biologging in endangered species research and animal conservation: relevance to regional, national, and IUCN Red List threat assessments
+
+CLAIM 3: satellite tagging passive acoustic monitoring genetics eastern Pacific white sharks migratory cycle
+  [1] score=1.0 year=2009 citations=349 title=Philopatry and migration of Pacific white sharks
+  [2] score=0.36762449475443376 year=2004 citations=281 title=Evidence of Philopatry in Sharks and Implications for the Management of Shark Fisheries
+  [3] score=0.3555506103000537 year=2012 citations=197 title=Ontogeny in marine tagging and tracking science: technologies and data gaps
+
+CLAIM 4: site fidelity homing behavior northeastern Pacific population genetic distinctness phylogenetic clades
+  [1] score=0.43852038186998227 year=2016 citations=77 title=Ancient DNA reveals differences in behaviour and sociality between brown bears and extinct cave bears
+  [2] score=0.4321010475048795 year=2012 citations=66 title=High Potential for Using DNA from Ancient Herring Bones to Inform Modern Fisheries Management and Conservation
+  [3] score=0.38636363636363635 year=2019 citations=113 title=Disentangling structural genomic and behavioural barriers in a sea of connectivity
+
+CLAIM 5: mitochondrial DNA genetic divergence demographically independent management unit
+  [1] score=0.9394599212739692 year=2009 citations=349 title=Philopatry and migration of Pacific white sharks
+  [2] score=0.7111356838721831 year=2009 citations=62 title=Contrasting signals from multiple markers illuminate population connectivity in a marine fish
+  [3] score=0.4025176754888003 year=2002 citations=1023 title=Strategies to Protect Biological Diversity and the Evolutionary Processes That Sustain It
+
+CLAIM 6: movement behavior individual organisms population ecology dynamics open ocean
+  [1] score=0.47339125660214804 year=2008 citations=2069 title=Impacts of ocean acidification on marine fauna and ecosystem processes
+  [2] score=0.4166666666666667 year=1992 citations=6680 title=The Problem of Pattern and Scale in Ecology: The Robert H. MacArthur Award Lecture
+  [3] score=0.3137137582971114 year=2001 citations=2815 title=Our evolving conceptual model of the coastal eutrophication problem
+
+CLAIM 7: site fidelity oceanic migratory sharks white sharks spatial dynamics
+  [1] score=0.3365375743829679 year=2010 citations=670 title=Regional Management Units for Marine Turtles: A Novel Framework for Prioritizing Conservation and Research across Multiple Scales
+  [2] score=0.3156068141429314 year=2007 citations=330 title=Biotelemetry and biologging in endangered species research and animal conservation: relevance to regional, national, and IUCN Red List threat assessments
+  [3] score=0.30189355723450717 year=2012 citations=291 title=Partial migration in fishes: definitions, methodologies and taxonomic distribution
+
+CLAIM 8: electronic tagging genetic technologies movement patterns population structure high-seas predators
+  [1] score=0.5290771419992435 year=2020 citations=60 title=Biologging Special Feature
+  [2] score=0.3763384970426353 year=2010 citations=670 title=Regional Management Units for Marine Turtles: A Novel Framework for Prioritizing Conservation and Research across Multiple Scales
+  [3] score=0.36722250308796195 year=2003 citations=490 title=Methods for estimating long‐distance dispersal
+
+CLAIM 9: white sharks circumglobal distribution South Africa Australia New Zealand northeastern Pacific
+  [1] score=0.4730419112967911 year=2013 citations=131 title=Residency, Habitat Use and Sexual Segregation of White Sharks, Carcharodon carcharias in False Bay, South Africa
+  [2] score=0.47136451950266617 year=2012 citations=124 title=Population genetics of Australian white sharks reveals fine-scale spatial structure, transoceanic dispersal events and low effective population sizes
+  [3] score=0.3081818181818182 year=2012 citations=662 title=Global Diversity of Sponges (Porifera)
+
+CLAIM 10: white shark clades mitochondrial DNA analysis genetically distinct populations
+  [1] score=0.47695827204469576 year=2007 citations=482 title=Strong Variations of Mitochondrial Mutation Rate across Mammals--the Longevity Hypothesis
+  [2] score=0.47295633593248465 year=2017 citations=419 title=Large Variation in the Ratio of Mitochondrial to Nuclear Mutation Rate across Animals: Implications for Genetic Diversity and the Use of Mitochondrial DNA as a Molecular Marker
+  [3] score=0.3333333333333333 year=2006 citations=1079 title=Comparative phylogeography of unglaciated eastern North America
+
+CLAIM 11: satellite tagging genetics spatial overlap trans-oceanic migrations
+  [1] score=0.4100359945656851 year=2005 citations=431 title=Atlantic bluefin tuna: population dynamics, ecology, fisheries and management
+  [2] score=0.34375 year=2015 citations=1134 title=The ecology of environmental DNA and implications for conservation genetics
+  [3] score=0.3288057348221159 year=2010 citations=670 title=Regional Management Units for Marine Turtles: A Novel Framework for Prioritizing Conservation and Research across Multiple Scales
+
+CLAIM 12: satellite tagging passive acoustic monitoring mitochondrial DNA analysis spatial dynamics demographic scope white sharks
+  [1] score=0.369318889509097 year=2021 citations=83 title=The Rapid Rise of Next-Generation Natural History
+  [2] score=0.35714285714285715 year=2016 citations=266 title=Are we working towards global research priorities for management and conservation of sea turtles?
+  [3] score=0.29993170691301957 year=2019 citations=53 title=Future Directions in Eubalaena spp.: Comparative Research to Inform Conservation
+
+CLAIM 13: onshore offshore seasonal migration patterns individual movement behavior population level implications
+  [1] score=0.49262008959532305 year=2002 citations=454 title=Predicting self-recruitment in marine populations: Biophysical correlates and mechanisms
+  [2] score=0.2988581885163642 year=2007 citations=670 title=Larval Transport and Dispersal in the Coastal Ocean and Consequences for Population Connectivity
+  [3] score=0.2847057893153242 year=2008 citations=402 title=Oceanic circumpolar habitats of Antarctic krill
+
+CLAIM 14: white shark Cafe´ offshore focal area oscillatory diving behavior foraging mating
+  [1] score=0.6985127402654221 year=2012 citations=79 title=Eating or Meeting? Cluster Analysis Reveals Intricacies of White Shark (Carcharodon carcharias) Migration and Offshore Behavior
+  [2] score=0.6590909090909092 year=2012 citations=166 title=Using Stable Isotope Analysis to Understand the Migration and Trophic Ecology of Northeastern Pacific White Sharks (Carcharodon carcharias)
+
+CLAIM 15: Hawaiian archipelago white sharks foraging area deep scattering layer community
+  [1] score=0.475 year=2012 citations=166 title=Using Stable Isotope Analysis to Understand the Migration and Trophic Ecology of Northeastern Pacific White Sharks (Carcharodon carcharias)
+  [2] score=0.44624001299269467 year=2012 citations=79 title=Eating or Meeting? Cluster Analysis Reveals Intricacies of White Shark (Carcharodon carcharias) Migration and Offshore Behavior
+  [3] score=0.28499802705070953 year=2016 citations=59 title=Deep-water feeding and behavioral plasticity in Manta birostris revealed by archival tags and submersible observations
+
+CLAIM 16: coastal spatial dynamics acoustic tagging site fidelity network hotspots
+  [1] score=0.5541615287259927 year=2012 citations=141 title=Residency and Spatial Use by Reef Sharks of an Isolated Seamount and Its Implications for Conservation
+  [2] score=0.4881928344417605 year=2019 citations=234 title=Animal-Borne Telemetry: An Integral Component of the Ocean Observing Toolkit
+  [3] score=0.4166666666666667 year=2007 citations=330 title=Biotelemetry and biologging in endangered species research and animal conservation: relevance to regional, national, and IUCN Red List threat assessments
+
+CLAIM 17: population divergence white sharks mitochondrial control region sequences genetic isolation
+  [1] score=0.5810257222212165 year=2003 citations=742 title=Nuclear DNA analyses in genetic studies of populations: practice, problems and prospects
+  [2] score=0.43041646649317317 year=2012 citations=486 title=The Effect of Geographical Scale of Sampling on DNA Barcoding
+  [3] score=0.37541913343369626 year=2006 citations=1079 title=Comparative phylogeography of unglaciated eastern North America
+
+CLAIM 18: philopatric migration patterns population isolation northeastern Pacific white sharks
+  [1] score=0.5740779497130248 year=2012 citations=124 title=Population genetics of Australian white sharks reveals fine-scale spatial structure, transoceanic dispersal events and low effective population sizes
+  [2] score=0.45972248388262554 year=2021 citations=56 title=Barriers in a sea of elasmobranchs: From<i>fishing</i>for populations to testing hypotheses in population genetics
+  [3] score=0.4393103932513331 year=2015 citations=33 title=Population Structure and Seasonal Migration of the Spotted Eagle Ray, Aetobatus narinari
+
+CLAIM 19: predictable seasonal distribution white sharks coastal hotspots population assessment monitoring
+  [1] score=0.35534279472495767 year=2022 citations=541 title=Plastic pollution in the Arctic
+  [2] score=0.31500000000000006 year=2010 citations=2027 title=The Biodiversity of the Mediterranean Sea: Estimates, Patterns, and Threats
+  [3] score=0.27450623143289843 year=2020 citations=433 title=Keeping pace with marine heatwaves
+
+TOP 5 MOST CONNECTED PAPERS (citation graph centrality)
+----------------------------------------
+  1. Philopatry and migration of Pacific white sharks
+     https://doi.org/10.1098/rspb.2009.1155
+     centrality = 7.000
+
+  2. Animal-Borne Telemetry: An Integral Component of the Ocean Observing Toolkit
+     https://doi.org/10.3389/fmars.2019.00326
+     centrality = 5.000
+
+  3. Regional Management Units for Marine Turtles: A Novel Framework for Prioritizing Conservation and Research across Multiple Scales
+     https://doi.org/10.1371/journal.pone.0015465
+     centrality = 4.500
+
+  4. Population genetics of Australian white sharks reveals fine-scale spatial structure, transoceanic dispersal events and low effective population sizes
+     https://doi.org/10.3354/meps09659
+     centrality = 4.233
+
+  5. Repeated, long-distance migrations by a philopatric predator targeting highly contrasting ecosystems
+     https://doi.org/10.1038/srep11202
+     centrality = 4.033
+

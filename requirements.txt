@@ -6,3 +6,5 @@ lxml>=5.0.0
 nltk>=3.8.0
 bottleneck
 pandas
+matplotlib>=3.7.0
+numpy>=1.24.0

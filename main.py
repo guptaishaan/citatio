@@ -19,6 +19,25 @@ from src.pdf_extractor import (
     process_pdf_folder,
 )
 from src.pipeline import ResearchPipeline
+from src.graph_html_export import write_interactive_2d_html, write_interactive_3d_html
+from src.run_visualizations import (
+    claim_paper_heatmap,
+    source_breakdown_chart,
+    year_distribution_histogram,
+)
+
+
+def _paper_id(paper: dict) -> str | None:
+    """Extract OpenAlex/work id from a result or candidate dict."""
+    raw = paper.get("raw")
+    if isinstance(raw, dict):
+        rid = raw.get("id")
+        if isinstance(rid, str) and rid.strip():
+            return rid.strip()
+    rid = paper.get("id")
+    if isinstance(rid, str) and rid.strip():
+        return rid.strip()
+    return None
 
 
 def _author_year_label(paper: dict) -> str:
@@ -584,6 +603,53 @@ Examples:
                 pass
         else:
             print("Graphviz 'dot' not found on PATH; skipping graph.png generation")
+
+        # Interactive 2D and 3D graph viewers (HTML)
+        centrality = graph.get("centrality") or {}
+        id_to_paper = {}
+        for c in candidates:
+            cid = _paper_id(c)
+            if cid:
+                id_to_paper[cid] = {
+                    "title": c.get("title") or "No title",
+                    "url": c.get("url") or "",
+                }
+        try:
+            write_interactive_2d_html(out_dir / "graph_interactive.html", graph, labels_by_id, id_to_paper)
+            write_interactive_3d_html(out_dir / "graph_3d.html", graph, labels_by_id, id_to_paper)
+        except Exception as e:
+            print(f"Graph HTML export warning: {e}")
+
+        # Centrality: top 5 most connected papers → append to run.txt
+        top_central = sorted(
+            centrality.items(),
+            key=lambda x: x[1],
+            reverse=True,
+        )[:5]
+        centrality_lines = [
+            "",
+            "TOP 5 MOST CONNECTED PAPERS (citation graph centrality)",
+            "-" * 40,
+        ]
+        for i, (nid, score) in enumerate(top_central, 1):
+            info = id_to_paper.get(nid, {})
+            title = info.get("title", "?") or "?"
+            url = info.get("url", "")
+            centrality_lines.append(f"  {i}. {title}")
+            if url:
+                centrality_lines.append(f"     {url}")
+            centrality_lines.append(f"     centrality = {score:.3f}")
+            centrality_lines.append("")
+        with open(out_dir / "run.txt", "a", encoding="utf-8") as f:
+            f.write("\n".join(centrality_lines) + "\n")
+
+        # Visualizations: heatmap, source breakdown, year distribution
+        try:
+            claim_paper_heatmap(results, out_dir)
+            source_breakdown_chart(results, out_dir)
+            year_distribution_histogram(results, out_dir)
+        except Exception as e:
+            print(f"Visualization warning: {e}")
 
         print(f"Saved run artifacts to: {out_dir}")
 
